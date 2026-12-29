@@ -105,28 +105,26 @@
 }
   </script>
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
   
   <!-- Vercel Web Analytics -->
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 
 <body data-page="home">
-  <!-- SEASONAL PROMO BANNER -->
-  <div class="promo-banner">
-    <div class="container">
-      <span class="promo-banner-text">Need a free estimate? Schedule one today.</span>
-      <a class="btn" href="./service-request.html?service=Estimate">Schedule an Estimate &rarr;</a>
-    </div>
-  </div>
-  <div class="topbar">
-    <div class="container">
-      <div class="row">
-        <div><strong>24/7 Service Available</strong> • Licensed • Bonded • Insured</div>
-        <div>
-          Call/Text: <a href="tel:+18475168221"><strong>(847) 516-8221</strong></a> •
-          <a href="mailto:EppsHeating@gmail.com"><strong>EppsHeating@gmail.com</strong></a>
-        </div>
+  <div class="utility">
+    <div class="wrap">
+      <div>
+        <a href="tel:+18475168221" aria-label="Call for 24/7 service">24/7 Service Available</a>
+        <span class="lic"> &nbsp; • &nbsp; Licensed • Bonded • Insured</span>
+      </div>
+      <div class="contact">
+        Call/Text <a href="tel:+18475168221">(847) 516-8221</a>
+        <a class="email" href="mailto:EppsHeating@gmail.com">EppsHeating@gmail.com</a>
+      </div>
+      <div class="estimate">
+        <span>Need a free estimate? </span>
+        <a class="btn" href="./service-request.html?service=Estimate">Schedule an Estimate</a>
       </div>
     </div>
   </div>
@@ -144,17 +142,16 @@
   <img src="assets/logo.jpg" alt="Epp’s Custom Heating & Air" />
 </a>
 
-        <button class="menu-btn" data-menu-btn type="button">Menu</button>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="navigation" type="button">Menu</button>
 
-        <nav aria-label="Primary navigation">
+        <nav id="navigation" aria-label="Primary navigation">
           <ul>
-            <li><a href="./index.html" data-page="home">Home</a></li>
+            <li><a href="./index.html" data-page="home" aria-current="page">Home</a></li>
             <li><a href="./services.html" data-page="services">Services</a></li>
             <li><a href="./service-request.html" data-page="service-request">Service Request</a></li>
             <li class="nav-more">
               <button class="nav-more-btn" type="button" aria-expanded="false">
-                <span aria-hidden="true">☰</span>
-                <span>Other</span>
+                <span>Other</span><i aria-hidden="true"></i>
               </button>
               <ul class="nav-more-menu">
                 <li><a href="./service-areas.html" data-page="areas">Service Areas</a></li>
@@ -176,95 +173,72 @@
   </header>
 
   <main>
-    <!-- LARGE PHONE NUMBER BAND -->
-    <div class="phone-band">
-      <div class="container">
-        <div class="phone-band-inner">
-          <a class="phone-number" href="tel:+18475168221">(847) 516-8221</a>
-          <div class="phone-label">24/7 Service Available &bull; Call or Text Anytime</div>
-        </div>
-      </div>
-    </div>
-
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-intro">
-            <div class="kicker">
-              <span class="pill">Fox River Grove, IL</span>
-              <span>Residential &amp; Commercial</span>
-            </div>
-
-            <h1>HVAC Repair &amp; Installation in Fox River Grove, IL</h1>
-
-            <p class="subhead">
-              Serving Fox River Grove and surrounding communities for <strong>40+ years</strong>.
-              Heating, cooling, water heaters, indoor air quality, mini-splits, and advanced electrical work&mdash;plus plumbing &amp; gas piping modifications when needed.
-            </p>
-          </div>
-
-          <div class="hero-trust-panel" aria-label="Why choose Epp's Custom Heating and Air">
-            <div class="hero-trust-grid">
-              <div class="hero-trust-item">
-                <span class="hero-trust-icon" aria-hidden="true">◷</span>
-                <span class="hero-trust-copy">
-                  <strong class="hero-trust-value">24/7</strong>
-                  <span class="hero-trust-label">Emergency service available</span>
-                </span>
-              </div>
-              <div class="hero-trust-item">
-                <span class="hero-trust-icon" aria-hidden="true">✦</span>
-                <span class="hero-trust-copy">
-                  <strong class="hero-trust-value">40+ Years</strong>
-                  <span class="hero-trust-label">Local HVAC experience</span>
-                </span>
-              </div>
-              <div class="hero-trust-item">
-                <span class="hero-trust-icon" aria-hidden="true">★</span>
-                <span class="hero-trust-copy">
-                  <strong class="hero-trust-value">4.8 / 5</strong>
-                  <span class="hero-trust-label">Average Google rating</span>
-                </span>
-              </div>
-              <div class="hero-trust-item">
-                <span class="hero-trust-icon" aria-hidden="true">✓</span>
-                <span class="hero-trust-copy">
-                  <strong class="hero-trust-value">Licensed</strong>
-                  <span class="hero-trust-label">Bonded &amp; insured</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <aside class="hero-expect panel" aria-labelledby="hero-expect-title">
-            <div class="hero-expect-heading">
-              <h2 id="hero-expect-title">What to expect</h2>
-              <p>Fast response, honest communication, and quality workmanship.</p>
-            </div>
-            <div class="hero-expect-points">
-              <div class="hero-expect-point">
-                <span class="hero-expect-number">01</span>
-                <span>We diagnose the issue and explain your options.</span>
-              </div>
-              <div class="hero-expect-point">
-                <span class="hero-expect-number">02</span>
-                <span>Straightforward pricing with no pressure.</span>
-              </div>
-              <div class="hero-expect-point">
-                <span class="hero-expect-number">03</span>
-                <span>Clean work and a final walkthrough.</span>
-              </div>
-            </div>
-          </aside>
-
+    <section class="stage">
+      <div class="wrap arrangement">
+        <div class="intro">
+          <div class="kicker">Residential &amp; Commercial</div>
+          <h1>HVAC Repair &amp; Installation <span>in <b>Fox River Grove, IL</b></span></h1>
+          <p class="subhead">Serving Fox River Grove and surrounding communities for <strong>40+ years</strong>.</p>
           <div class="hero-cta">
             <a class="btn sun" href="tel:+18475168221">Call: (847) 516-8221</a>
             <a class="btn secondary" href="sms:+18475168221">Text Us</a>
             <a class="btn primary" href="./service-request.html">Request Service</a>
           </div>
         </div>
+
+        <div class="duo">
+          <img class="van" src="assets/transit.pel.png" width="1140" height="937"
+               fetchpriority="high" alt="Epp’s Custom Heating &amp; Air service van in Fox River Grove" />
+        </div>
+
+        <div class="stat-panel" aria-label="Why choose Epp's Custom Heating and Air">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span class="stat-copy">
+                <strong class="stat-value">24/7</strong>
+                <span class="stat-label">Emergency service available</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✦</span>
+              <span class="stat-copy">
+                <strong class="stat-value">40+ Years</strong>
+                <span class="stat-label">Local HVAC experience</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">★</span>
+              <span class="stat-copy">
+                <strong class="stat-value">4.8 / 5</strong>
+                <span class="stat-label">Average Google rating</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✓</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Licensed</strong>
+                <span class="stat-label">Bonded &amp; insured</span>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="wrap" id="expectations">
+      <aside class="expect" aria-labelledby="expect-title">
+        <div class="expect-heading">
+          <h2 id="expect-title">What to expect</h2>
+          <p>Fast response, honest communication, and quality workmanship.</p>
+        </div>
+        <ul class="expect-points" role="list">
+          <li class="expect-point"><span aria-hidden="true">✓</span> We diagnose the issue and explain your options.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Straightforward pricing with no pressure.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Clean work and a final walkthrough.</li>
+        </ul>
+      </aside>
+    </div>
 
     <section class="section alt services-offers-band">
       <div class="container">
@@ -272,38 +246,28 @@
           <h2><a href="./services.html">Heating &amp; Cooling Services for Your Home or Business</a></h2>
           <a class="services-offers-copy" href="./services.html">
             Complete HVAC solutions throughout Fox River Grove and surrounding communities&mdash;from repairs and maintenance to new system installation.
+            <span class="detail">Heating, cooling, water heaters, indoor air quality, mini-splits, and advanced electrical work&mdash;plus plumbing &amp; gas piping modifications when needed.</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
-    <section class="section">
-      <div class="container">
-        <div class="split-section">
-    <div class="panel" style="padding:0; overflow:hidden;">
-  <img
-    src="assets/transit.pel.png"
-    alt="Epp’s Custom Heating &amp; Air — Fox River Grove, IL HVAC work"
-    style="width:100%; height:320px; object-fit:cover; display:block;"
-    loading="lazy"
-  />
-</div>     
-          <div class="split-content">
-            <h2>Why Choose Epp's?</h2>
-            <p>Family-owned and independent for over 40 years&mdash;we treat every home like our own.</p>
-            <ul class="check-list">
-              <li>Honest diagnosis and clear explanations every time</li>
-              <li>Upfront, fair pricing with no pressure or overselling</li>
-              <li>24/7 availability&mdash;even during snowstorms</li>
-              <li>Licensed, bonded, and fully insured</li>
-              <li>Clean work with a final walkthrough on every job</li>
-              <li>We service and install <em>all</em> major brands</li>
-            </ul>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a class="btn primary" href="./service-request.html">Request Service</a>
-              <a class="btn sun" href="tel:+18475168221">Call (847) 516-8221</a>
-            </div>
+    <section class="about">
+      <div class="wrap">
+        <div class="split-content">
+          <h2>Why Choose Epp's?</h2>
+          <p>Family-owned and independent for over 40 years&mdash;we treat every home like our own.</p>
+          <ul class="check-list">
+            <li>Honest diagnosis and clear explanations every time</li>
+            <li>Upfront, fair pricing with no pressure or overselling</li>
+            <li>24/7 availability&mdash;even during snowstorms</li>
+            <li>Licensed, bonded, and fully insured</li>
+            <li>Clean work with a final walkthrough on every job</li>
+            <li>We service and install <em>all</em> major brands</li>
+          </ul>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" href="./service-request.html">Request Service</a>
+            <a class="btn sun" href="tel:+18475168221">Call (847) 516-8221</a>
           </div>
         </div>
       </div>
