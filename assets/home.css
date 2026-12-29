@@ -18,31 +18,31 @@ html { scroll-padding-top: 148px; }
 .topbar .container, .phone-band .container { width: 100%; max-width: 1120px; padding: 0 20px; }
 .topbar .row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; gap: 12px; flex-wrap: wrap; }
 .topbar strong { font-weight: 800; }
-.contact-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.contact-actions { --divider-gap: clamp(9px, 3.25vw, 16px); display: flex; align-items: center; justify-content: center; max-width: 100%; }
 .contact-actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 44px;
-  padding: 8px 18px;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  padding-block: 6px;
   font-size: .875rem;
-  font-weight: 750;
+  font-weight: 500;
   text-align: center;
 }
-.contact-actions .estimate { border-color: #d65b09; background: #fff8f1; color: #923b07; }
-.contact-actions .email-us { border-color: var(--cool); background: #f6faff; color: #1455a6; }
-.contact-actions .email-us:is(:hover, :focus-visible) {
-  background: #1455a6;
-  color: white;
-  text-decoration: none;
+.contact-actions svg { flex: none; }
+.contact-actions .estimate { padding-inline-end: var(--divider-gap); }
+.contact-actions .estimate svg { color: #b94b08; }
+.contact-actions .email-us { position: relative; padding-inline-start: var(--divider-gap); }
+.contact-actions .email-us svg { color: #1455a6; }
+.contact-actions .email-us::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  height: 18px;
+  border-inline-start: 1px solid #9bafc4;
 }
-.contact-actions .estimate:is(:hover, :focus-visible) {
-  background: #ff973d;
-  color: var(--ink);
-  text-decoration: none;
-}
+.contact-actions a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 header { background: white; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 header .container { width: 100%; max-width: 1440px; padding: 0 20px; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
@@ -227,7 +227,6 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
   .topbar .row { display: flex; flex-direction: column; text-align: center; text-wrap: balance; }
   .topbar .row > div:last-child { text-align: center; }
   .contact-actions { order: 1; }
-  .contact-actions a { padding-inline: clamp(6px, calc(10vw - 24px), 18px); }
 }
 
 @media(max-width:900px) {
@@ -310,6 +309,9 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
 }
 
 @media(max-width:365px) {
+  .contact-actions { --divider-gap: 8px; }
+  .contact-actions a { gap: 4px; }
+  .contact-actions svg { width: 16px; height: 16px; }
   .kicker:after, .kicker:before { display: none; }
   .hero-cta a, .hero-cta .btn { font-size: .925rem; }
 }
