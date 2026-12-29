@@ -52,11 +52,66 @@ a:hover{text-decoration:underline}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:10px 0;
+  padding:6px 0;
   gap:12px;
   flex-wrap:wrap;
 }
 .topbar strong{font-weight:800}
+
+/* Match the homepage's inline contact links and their responsive layout. */
+.contact-actions { --divider-gap: clamp(9px, 3.25vw, 16px); display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-block: 6px;
+  font-size: .875rem;
+  font-weight: 500;
+  text-align: center;
+}
+.contact-actions svg { flex: none; }
+.contact-actions .estimate { padding-inline-end: var(--divider-gap); }
+.contact-actions .estimate svg { color: #b94b08; }
+.contact-actions .email-us { position: relative; padding-inline-start: var(--divider-gap); }
+.contact-actions .email-us svg { color: #1455a6; }
+.contact-actions .email-us::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  height: 18px;
+  border-inline-start: 1px solid #9bafc4;
+}
+.contact-actions a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.contact-actions a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 1220px) {
+  .topbar .row { gap: 8px; }
+}
+
+@media (max-width: 1100px) {
+  .topbar .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .topbar .row > div:last-child { text-align: right; }
+  .contact-actions { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}
+
+@media (max-width: 900px) {
+  .topbar { font-size: 13px; }
+  .topbar .row { padding: 8px 0; }
+}
+
+@media (max-width: 720px) {
+  .topbar .row { display: flex; flex-direction: column; text-align: center; text-wrap: balance; }
+  .topbar .row > div:last-child { text-align: center; }
+  .contact-actions { order: 1; }
+}
+
+@media (max-width: 365px) {
+  .contact-actions { --divider-gap: 8px; }
+  .contact-actions a { gap: 4px; }
+  .contact-actions svg { width: 16px; height: 16px; }
+}
 
 header{
   position:sticky;
@@ -1333,13 +1388,6 @@ a.feature-tile:hover{
 }
 
 @media (max-width: 720px){
-  .topbar{
-    font-size:13px;
-  }
-  .topbar .row{
-    padding:8px 0;
-    gap:8px;
-  }
   .about-team-grid{grid-template-columns:1fr !important;}
   .panel .list-two-columns{
     column-count:2;
