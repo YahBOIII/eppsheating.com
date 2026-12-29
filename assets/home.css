@@ -133,16 +133,25 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
 }
 
 @media(max-width:900px) {
-  .header-inner { min-height: 84px; justify-content: flex-end; }
-  .brandmark { margin-right: auto; }
-  .brandmark img { width: 148px; }
-  .menu-btn { display: block; order: 3; padding: 10px 12px; min-height: 44px; font-weight: 680; border: 1px solid var(--line); border-radius: 8px; }
-  .menu-btn:before { content: "☰"; margin-right: 8px; }
-  .menu-btn[aria-expanded=false]+nav { display: none; }
-  nav { position: absolute; top: 100%; right: 0; left: 0; padding: 10px 4.5%; background: white; border-block: 1px solid var(--line); box-shadow: 0 10px 16px #11182710; max-height: 65vh; overflow: auto; }
-  nav>ul { display: block; }
-  .nav-more-menu { position: static; box-shadow: none; border: 0; margin-left: 12px; }
+  /* Match the Services mobile header. Only the navigation row sticks. */
+  html { scroll-padding-top: 60px; }
+  .mobile-logo-bar { display: flex; justify-content: center; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .mobile-logo-bar a { width: 100%; }
+  .mobile-logo-bar img { width: 100%; height: auto; max-height: 162px; object-fit: contain; }
+  header { position: sticky; top: 0; z-index: 50; }
+  header .container { width: 100%; max-width: 720px; padding-inline: clamp(4px, calc(50vw - 167px), 20px); }
+  .header-inner { justify-content: center; padding: 0; }
+  .brandmark, .actions { display: none; }
+  nav { width: 100%; padding: 4px 8px; }
+  nav > ul { flex-wrap: wrap; justify-content: space-around; gap: 0; }
+  nav a, .nav-more-btn { font-size: .6875rem; font-weight: 700; padding: 8px 4px; white-space: nowrap; border-radius: 10px; }
+  nav a[aria-current] { color: inherit; background: rgba(30,111,219,.10); }
   nav a[aria-current]:after { display: none; }
+  .nav-more-btn { gap: 6px; }
+  .nav-more-btn i { order: -1; width: auto; height: auto; margin: 0; border: 0; transform: none; font-style: normal; }
+  .nav-more-btn i::before { content: "☰"; }
+  .nav-more-menu { top: calc(100% + 8px); min-width: 160px; max-height: calc(100dvh - 64px); overflow-y: auto; padding: 8px; }
+  .nav-more-menu a { font-size: .8125rem; padding: 8px 10px; }
   .contact .email { display: none; }
   .expect-point { font-size: 1rem; padding: 10px 0; gap: 10px; }
   .expect-heading p { font-size: 1rem; }
@@ -155,6 +164,10 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
   h1 { font-size: 2.4rem; }
   .kicker { letter-spacing: .05em; }
   .kicker:before { display: none; }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  nav a, .nav-more-btn { font-size: .875rem; padding-inline: 10px; }
 }
 
 @media(max-width:760px) {
@@ -194,9 +207,6 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
   .utility .wrap { gap: 0; font-size: .825rem; }
   .utility .contact { display: none; }
   .estimate a.btn { font-size: inherit; }
-  .header-inner { min-height: 76px; padding: 7px 0; }
-  .brandmark img { width: 137px; }
-  .actions { display: none; }
   .hero-cta { display: grid; grid-template-columns: 1.7fr 1fr; }
   .hero-cta .primary { grid-column: 1/-1; }
   .hero-cta .btn { padding-inline: 6px; }
