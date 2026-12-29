@@ -320,11 +320,11 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
 h1 b { font-weight: inherit; display: inline-block; max-width: 100%; }
 
 @media(max-width:760px) {
-  .intro, .duo { display: contents; }
+  .intro { display: contents; }
   .arrangement { row-gap: 0; }
   .kicker { order: 0; }
   h1 { order: 1; }
-  .van { order: 2; margin-top: 8px; }
+  .duo { order: 2; margin-top: 8px; }
   .subhead { order: 3; margin-top: 16px; }
   .hero-cta { order: 4; }
   .stat-panel { order: 5; margin-top: 24px; padding-top: 20px; }
