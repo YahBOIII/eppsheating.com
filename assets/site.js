@@ -10,7 +10,8 @@
   if (btn && header) {
     btn.addEventListener("click", () => {
       const open = header.getAttribute("data-open") === "true";
-      header.setAttribute("data-open", open ? "false" : "true");
+      header.setAttribute("data-open", String(!open));
+      btn.setAttribute("aria-expanded", String(!open));
     });
   }
 
@@ -62,7 +63,12 @@
 
   const stickyActions = document.querySelector(".sticky-actions");
   if (stickyActions) {
+    const homeActions = document.querySelector('body[data-page="home"] .hero-cta');
     function updateStickyVisibility() {
+      if (homeActions) {
+        stickyActions.classList.toggle("sticky-actions--hidden", homeActions.getBoundingClientRect().bottom >= 0);
+        return;
+      }
       if (window.innerWidth > 720) {
         stickyActions.classList.remove("sticky-actions--hidden");
         return;
