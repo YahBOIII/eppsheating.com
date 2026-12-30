@@ -1,5 +1,6 @@
-/* Consent-gated optional measurement. No Google or Vercel analytics requests
-   before opt-in. Production traffic only, except explicit Tag Assistant QA. */
+/* Footer-only analytics choices. Default measurement is limited to verified
+   Illinois visitors; unknown/other regions require voluntary opt-in.
+   Production traffic only, except explicit Tag Assistant QA. */
 (function () {
   "use strict";
   const GTM_ID = "GTM-546VH44R";
@@ -29,6 +30,8 @@
     const saved = localStorage.getItem(KEY);
     if (saved === "allow" || saved === "decline") choice = saved;
   } catch (_) {}
+  const gpc = navigator.globalPrivacyControl === true;
+  if (gpc) choice = "decline";
   let started = false;
   let formStarted = false;
   const track = function (name, details) {
@@ -40,7 +43,7 @@
   };
   window.eppsAnalytics = Object.freeze({track});
   function enable() {
-    if (started) return;
+    if (started || gpc || choice !== "allow") return;
     started = true;
     window["ga-disable-" + GA_ID] = false;
     gtag("consent", "update", {...denied,analytics_storage:"granted"});
@@ -75,36 +78,77 @@
   panel.id = "analytics-consent";
   panel.hidden = true;
   panel.setAttribute("aria-labelledby", "analytics-consent-title");
-  panel.innerHTML = '<h2 id="analytics-consent-title">Your privacy choices</h2><p>We use optional analytics to understand how visitors use our website and contact us. You can accept or decline. Your choice does not affect service requests.</p><p><a href="./privacy.html">Privacy Policy</a></p><div class="analytics-consent-actions"><button type="button" data-consent="decline">Decline analytics</button><button type="button" data-consent="allow">Allow analytics</button></div>';
-  document.body.appendChild(panel);
-  function show() { panel.hidden = false; }
+  panel.innerHTML = '<h2 id="analytics-consent-title">Privacy settings</h2><p>Optional website analytics help us understand site usage and service inquiries. Allowing or turning off analytics does not affect your ability to request service.</p><p id="analytics-consent-status" role="status"></p><p><a href="./privacy.html">Privacy Policy</a></p><div class="analytics-consent-actions"><button type="button" data-consent="decline">Turn off analytics</button><button type="button" data-consent="allow">Allow analytics</button><button type="button" data-consent-close>Close</button></div>';
+  const footer = document.querySelector("footer .container");
+  if (footer) footer.appendChild(panel);
+  else document.body.appendChild(panel);
+  const status = panel.querySelector("#analytics-consent-status");
+  const allowButton = panel.querySelector("[data-consent=allow]");
+  const settingsButtons = Array.from(document.querySelectorAll("[data-privacy-settings]"));
+  let openedBy = null;
+  function updateStatus() {
+    status.textContent = gpc ? "Analytics are off because your browser has Global Privacy Control enabled." :
+      choice === "allow" ? "Analytics are enabled." : "Analytics are off.";
+    allowButton.disabled = gpc;
+  }
+  function hide() {
+    panel.hidden = true;
+    settingsButtons.forEach(btn => btn.setAttribute("aria-expanded","false"));
+    if (openedBy) openedBy.focus();
+  }
+  function show(btn) {
+    openedBy = btn;
+    updateStatus();
+    panel.hidden = false;
+    settingsButtons.forEach(el => el.setAttribute("aria-expanded","true"));
+    panel.querySelector("[data-consent=decline]").focus();
+  }
   function save(value) {
+    if (value === "allow" && gpc) return;
     const wasActive = started;
     choice = value;
     try { localStorage.setItem(KEY,value); } catch (_) {}
-    panel.hidden = true;
+    hide();
     if (value === "allow") enable();
     else {
       window["ga-disable-" + GA_ID] = true;
       clearGoogleCookies();
       // Reload on withdrawal to stop previously loaded optional scripts.
-      if (wasActive) {
-        // Disable GA before clearing; reload without emitting a Google consent ping.
-        location.reload();
-      }
+      if (wasActive) location.reload();
     }
   }
   panel.addEventListener("click", function(e) {
     const control = e.target.closest("[data-consent]");
     if (control) save(control.dataset.consent);
+    else if (e.target.closest("[data-consent-close]")) hide();
   });
-  document.querySelectorAll("[data-privacy-settings]").forEach(btn => btn.addEventListener("click", function() {
-    show();
-    panel.querySelector("[data-consent=decline]").focus();
-  }));
-  if (choice === "allow") enable();
-  else if (choice === null) show();
-  else window["ga-disable-" + GA_ID] = true;
+  settingsButtons.forEach(btn => {
+    btn.setAttribute("aria-controls",panel.id);
+    btn.setAttribute("aria-expanded","false");
+    btn.addEventListener("click",function() {
+      if (!panel.hidden && openedBy === btn) hide();
+      else show(btn);
+    });
+  });
+  // Never open the settings panel automatically. Default-on is limited to
+  // verified Illinois traffic; a failed/unknown region check leaves tracking off.
+  if (gpc) {
+    window["ga-disable-" + GA_ID] = true;
+    clearGoogleCookies();
+  } else if (choice === "allow") enable();
+  else if (choice === "decline") window["ga-disable-" + GA_ID] = true;
+  else if (production) {
+    window["ga-disable-" + GA_ID] = true;
+    fetch("/api/analytics-region", {method:"GET",cache:"no-store",credentials:"same-origin"})
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (choice === null && result?.defaultAnalytics === true && !gpc) {
+          choice = "allow";
+          enable();
+          if (!panel.hidden) updateStatus();
+        }
+      }).catch(() => {});
+  }
   function placement(link) {
     if (link.closest(".sticky-actions")) return "quick_actions";
     if (link.closest(".phone-band")) return "phone_banner";
@@ -138,11 +182,12 @@
   });
   // Synchronize withdrawal across tabs without transmitting an event.
   window.addEventListener("storage", function(e) {
-    if (e.key === KEY && e.newValue === "decline" && choice === "allow") {
+    if (e.key === KEY && e.newValue === "decline") {
       choice = "decline";
       window["ga-disable-" + GA_ID] = true;
       clearGoogleCookies();
-      location.reload();
+      if (started) location.reload();
+      else if (!panel.hidden) updateStatus();
     }
   });
 })();
