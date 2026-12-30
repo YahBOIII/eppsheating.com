@@ -110,14 +110,17 @@
       serviceField.value = requestedService;
     }
 
+    let submitting = false;
     serviceForm.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (submitting) return;
 
       if (!serviceForm.reportValidity()) {
         setFormStatus(statusElement, "Please complete the required fields.", "error");
         return;
       }
 
+      submitting = true;
       const formData = new FormData(serviceForm);
       const payload = Object.fromEntries(formData.entries());
 
@@ -149,9 +152,13 @@
           serviceField.value = requestedService;
         }
         setFormStatus(statusElement, result.message || "Your request has been submitted. We’ll contact you soon.", "success");
+        if (typeof result.message === "string" && result.message.length > 0) {
+          window.eppsAnalytics?.track("generate_lead");
+        }
       } catch (error) {
         setFormStatus(statusElement, error.message || "Unable to submit your request right now.", "error");
       } finally {
+        submitting = false;
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.textContent = "Submit Request";
