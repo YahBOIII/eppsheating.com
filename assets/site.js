@@ -65,7 +65,7 @@
   if (stickyActions) {
     const homeActions = document.querySelector('body[data-page="home"] .hero-cta');
     function updateStickyVisibility() {
-      if (homeActions) {
+      if (homeActions && window.innerWidth > 720) {
         stickyActions.classList.toggle("sticky-actions--hidden", homeActions.getBoundingClientRect().bottom >= 0);
         return;
       }
