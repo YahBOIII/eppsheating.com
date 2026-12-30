@@ -10,8 +10,8 @@
     catch (_) { return false; }
   };
   const eventNames = new Set(["click_to_call","click_to_text","request_click","form_start","generate_lead","google_reviews_click","leave_review_click","service_select","service_area_select","service_view"]);
-  const pageNames = new Set(["home","services","service-request","areas","about","faq","tips","privacy"]);
-  const serviceNames = new Set(["Heating","Air Conditioning","Water Heater","Tune-Up","Estimate","Indoor Air Quality","Plumbing & Gas Piping","Electrical","Mini-Splits / Ductless","Ducts & Ventilation","Other"]);
+  const pageNames = new Set(["home","services","furnace-repair","boiler-repair","emergency-hvac","ac-repair","service-request","areas","about","faq","tips","privacy"]);
+  const serviceNames = new Set(["Heating","Air Conditioning","Boiler","Emergency HVAC","Water Heater","Tune-Up","Estimate","Indoor Air Quality","Plumbing & Gas Piping","Electrical","Mini-Splits / Ductless","Ducts & Ventilation","Other"]);
   const placements = new Set(["quick_actions","phone_banner","header","footer","main"]);
   const campaignSources = new Set(["google","chatgpt","bing","facebook","instagram","newsletter"]);
   const campaignMediums = new Set(["cpc","paid_search","paid_social","referral","email","organic","display"]);
@@ -45,7 +45,7 @@
     try {
       const url = new URL(event.url,location.origin);
       if (url.origin !== location.origin) return null;
-      if (!/^\/(?:index\.html|services\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return null;
+      if (!/^\/(?:index\.html|services\.html|furnace-repair\.html|boiler-repair\.html|emergency-hvac\.html|ac-repair\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return null;
       // Vercel includes the external document referrer on its first pageview.
       // Suppress a pageview if that referrer contains arbitrary query strings,
       // fragments or a non-root path rather than forwarding potentially private data.
@@ -75,7 +75,7 @@
       if (!raw || raw.startsWith("#")) return;
       try {
         const url = new URL(raw,location.href);
-        if (url.origin !== location.origin || !/^\/(?:index\.html|services\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return;
+        if (url.origin !== location.origin || !/^\/(?:index\.html|services\.html|furnace-repair\.html|boiler-repair\.html|emergency-hvac\.html|ac-repair\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return;
         for (const [key,value] of campaignParams) {
           if (!url.searchParams.has(key)) url.searchParams.set(key,value);
         }
@@ -83,7 +83,7 @@
       } catch (_) {}
     });
   }
-  if (page === "services") track("service_view");
+  if (page === "services" || serviceNames.has(document.body.dataset.service)) track("service_view",{service:document.body.dataset.service});
   function placement(link) {
     if (link.closest(".sticky-actions")) return "quick_actions";
     if (link.closest(".phone-band")) return "phone_banner";
@@ -96,8 +96,8 @@
     if (!link || e.defaultPrevented) return;
     const raw = link.getAttribute("href") || "";
     const where = placement(link);
-    if (/^tel:/i.test(raw)) return track("click_to_call",{placement:where});
-    if (/^sms:/i.test(raw)) return track("click_to_text",{placement:where});
+    if (/^tel:/i.test(raw)) return track("click_to_call",{placement:where,service:document.body.dataset.service});
+    if (/^sms:/i.test(raw)) return track("click_to_text",{placement:where,service:document.body.dataset.service});
     let url;
     try { url = new URL(raw,location.href); } catch (_) { return; }
     if (url.origin === location.origin && url.pathname === "/service-request.html") {

@@ -1,0 +1,39 @@
+/* Dedicated service landing pages. Shared colors, spacing and controls come from the design system. */
+.service-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;color:#dce6f2;font-size:.88rem}
+.service-breadcrumb a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+.service-breadcrumb [aria-current]{color:white}
+.service-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.service-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.service-detail-icon{padding:18px;border-radius:var(--radius);background:white;box-shadow:var(--shadow)}
+.service-detail-icon img{display:block;width:110px;height:110px;object-fit:contain}
+.service-availability{display:grid;gap:8px;border:1px solid #ffffff35;border-radius:var(--radius);padding:22px;color:#fff;max-width:260px}
+.service-availability strong{font-size:2.3rem;line-height:1.1}
+.service-availability a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.service-detail-section h2{margin:0 0 16px;font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.25}
+.service-detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.service-problems{padding-left:1.25rem;margin:0;color:var(--body)}
+.service-problems li+li{margin-top:10px}
+.service-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.service-work-item{border-top:3px solid var(--cool)}
+body[data-page="furnace-repair"] .service-work-item,body[data-page="boiler-repair"] .service-work-item,body[data-page="emergency-hvac"] .service-work-item{border-top-color:var(--heat)}
+.service-work-item h3{font-size:1.1rem}
+.service-work-item p,.service-detail-areas p,.service-safety p{line-height:1.65}
+.service-text-link{display:inline-block;color:var(--cool);font-weight:750;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.service-related{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.service-related a,.service-safety a{color:var(--cool);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.service-faqs{display:grid;gap:10px;max-width:900px}
+.service-faqs details{padding:16px 20px}
+.service-faqs summary{cursor:pointer;font-weight:750}
+.service-faqs details p{margin:12px 0 0;line-height:1.6}
+.service-safety{margin-bottom:20px;border-left:4px solid var(--heat)}
+.service-safety h2{font-size:1.15rem}
+.service-detail-link{display:block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.service-emergency-link h2{font-size:1.15rem;margin:0 0 8px}
+.service-emergency-link .service-text-link{margin-top:0}
+.service-home-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.service-home-links a{border:1px solid var(--line);border-radius:9px;background:white;padding:8px 12px;color:var(--navy);font-weight:750;font-size:.9rem;text-decoration:none}
+.service-home-links a:hover{text-decoration:underline;border-color:#9cb4cd}
+.service-home-links a:focus-visible,.service-detail-section a:focus-visible,.service-breadcrumb a:focus-visible,.service-faqs summary:focus-visible{outline:2px solid var(--cool);outline-offset:4px}
+@media(max-width:920px){.service-work-grid{grid-template-columns:1fr}.service-detail-grid{grid-template-columns:1fr}.service-hero-grid{gap:16px}}
+@media(max-width:720px){.service-hero-grid{grid-template-columns:1fr}.service-detail-icon{display:none}.service-availability{max-width:none;padding:16px;grid-template-columns:auto 1fr;align-items:center}.service-availability a{grid-column:1/-1}.service-detail-grid,.service-work-grid{gap:16px}.service-hero-actions{display:grid;grid-template-columns:1fr 1fr}.service-hero-actions .btn:last-child{grid-column:1/-1}.service-home-links a{text-align:center;flex:1 1 40%}}
+@media(max-width:360px){.service-hero-actions{grid-template-columns:1fr}}
