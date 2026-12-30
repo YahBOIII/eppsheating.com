@@ -122,8 +122,9 @@
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/design-system.css" />
   
-  <!-- Vercel Web Analytics -->
-  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <!-- Optional analytics honor regional defaults and footer privacy choices. -->
+  <link rel="stylesheet" href="assets/analytics.css" />
+  <script defer src="assets/analytics.js"></script>
 </head>
 
 <body data-page="service-request">
@@ -274,6 +275,7 @@
                 <textarea id="description" name="description" rows="6" required></textarea>
               </div>
 
+              <p class="service-privacy-note">We use the information you provide to respond to your request. See our <a href="./privacy.html">Privacy Policy</a>.</p>
               <button type="submit" class="btn primary request-submit">Submit Request</button>
               <p id="formStatus" class="form-status" aria-live="polite"></p>
             </form>
@@ -328,6 +330,8 @@
             <li><a href="./faq.html">FAQ</a></li>
             <li><a href="./tips.html">HVAC Tips</a></li>
             <li><a href="./service-request.html">Service Request</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><button class="privacy-settings-link" type="button" data-privacy-settings>Privacy Settings</button></li>
           </ul>
         </div>
         <div>
