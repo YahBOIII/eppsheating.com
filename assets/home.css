@@ -290,8 +290,6 @@ blockquote { font-size: 1.05rem; margin: 10px 0 14px; }
   .reviews-cta { gap: 10px; }
   .score-label { font-size: .875rem; }
   .footer { padding-bottom: 105px; }
-  .sticky-actions:not(.sticky-actions--hidden) { position: fixed; bottom: 0; left: 0; display: grid; width: 100%; grid-template-columns: 1fr 1fr 1.5fr; background: white; padding: 9px 14px max(9px,env(safe-area-inset-bottom)); gap: 8px; transform: none; box-shadow: 0 -2px 10px #1122330f; border-radius: 0; border: none; border-top: 1px solid var(--line); }
-  .sticky-actions a { padding: 10px 5px; }
   .back-to-top, .back-to-top.visible { bottom: 82px; }
   html { scroll-padding-bottom: 90px; }
 }
@@ -335,3 +333,30 @@ h1 b { font-weight: inherit; display: inline-block; max-width: 100%; }
 .expect-point span { color: var(--heat); font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
 .check-list li { position: relative; padding-left: 24px; display: block; }
 .check-list li:before { position: absolute; left: 0; }
+
+@media (min-width: 721px) and (max-width: 760px) {
+  .sticky-actions:not(.sticky-actions--hidden) { position: fixed; bottom: 0; left: 0; display: grid; width: 100%; grid-template-columns: 1fr 1fr 1.5fr; background: white; padding: 9px 14px max(9px,env(safe-area-inset-bottom)); gap: 8px; transform: none; box-shadow: 0 -2px 10px #1122330f; border-radius: 0; border: none; border-top: 1px solid var(--line); }
+  .sticky-actions a { padding: 10px 5px; }
+}
+
+/* Match the Services quick actions on phones. */
+@media (max-width: 720px) {
+  .sticky-actions, .sticky-actions:not(.sticky-actions--hidden) {
+    position: fixed; left: 14px; right: 14px; bottom: 10px; z-index: 80;
+    display: flex; gap: 6px; transform: none;
+    background: transparent; padding: 0; border: none; box-shadow: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .sticky-actions.sticky-actions--hidden {
+    opacity: 0; transform: translateY(20px); pointer-events: none;
+  }
+  .sticky-actions .btn {
+    flex: 1; min-height: 0; padding: 9px 6px; border-radius: 10px;
+    font-size: 12px; font-weight: 800; line-height: 1.5;
+    border: 1px solid transparent; box-shadow: 0 10px 30px rgba(17,24,39,.10);
+    text-decoration: none;
+  }
+  .sticky-actions .sun { color: #1b1b1b; border-color: rgba(242,194,0,.7); }
+  .sticky-actions .secondary { border-color: rgba(30,111,219,.6); }
+  .sticky-actions .primary { border-color: rgba(226,59,46,.6); }
+}
