@@ -41,13 +41,13 @@ nav a.active, nav a[aria-current], .nav-more-btn.active {
 nav a, .nav-more-btn { transition: background-color .2s, color .2s, box-shadow .2s; }
 nav a:hover, .nav-more-btn:hover { background: #edf2f8; text-decoration: none; }
 main .phone-band {
-  background: var(--navy-deep);
-  border-bottom: 1px solid #2d435a;
+  background: var(--brand-red-strong);
+  border-bottom: 1px solid var(--brand-red-hover);
   padding-block: 12px;
 }
 main .phone-band .container { padding-inline: 0; }
 .phone-band .phone-number { font-size: clamp(1.65rem,2.65vw,2.15rem); color: #fff; }
-.phone-band .phone-label { color: #d6e0ed; font-size: .75rem; }
+.phone-band .phone-label { color: #fff; font-size: .75rem; }
 .stage, .page-intro {
   background: linear-gradient(115deg, var(--navy-deep), var(--navy) 65%, var(--navy-light));
   color: white;
@@ -172,39 +172,38 @@ main .section h2, main .about h2, #expectations h2 { letter-spacing: -.025em; }
   .btn, nav a, .nav-more-btn, .service-tile, .feature-tile { transition: none; }
 }
 
-/* Brand refinements: a prominent telephone CTA and restrained red accents. */
+/* Brand refinements: full-width red telephone band and restrained red accents. */
 :root {
   --brand-red-strong: #ce3326;
   --brand-red-hover: #b52b20;
 }
 main .phone-band {
-  padding-block: 17px 15px;
+  padding-block: 12px 14px;
 }
-main .phone-band .phone-band-inner { gap: 8px; }
+main .phone-band .phone-band-inner { gap: 3px; }
 main .phone-band .phone-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   max-width: 100%;
-  padding: 12px clamp(16px, 3vw, 28px);
-  background: var(--brand-red-strong);
+  min-height: 44px;
+  padding: 4px 8px;
+  background: transparent;
   color: #fff;
-  border: 1px solid #ffffff20;
-  border-radius: 10px;
+  border: 0;
+  border-radius: 4px;
   font-size: clamp(1.5rem, 3.1vw, 2.15rem);
   line-height: 1.15;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.025em;
   white-space: nowrap;
-  box-shadow: 0 3px 9px #0002;
-  transition: background-color .2s, box-shadow .2s;
+  text-decoration: none;
+  text-underline-offset: 4px;
 }
 main .phone-band .phone-number:hover {
-  background: var(--brand-red-hover);
-  text-decoration: none;
-  box-shadow: 0 5px 14px #0003;
+  text-decoration: underline;
 }
 .phone-band-icon { flex: none; font-size: .8em; line-height: 1; }
 main .phone-band .phone-number:focus-visible {
@@ -257,10 +256,7 @@ body[data-page="services"] .service-icon-image { object-fit: contain; border-rad
 .footer .small a[href="./service-request.html"]:hover { background: var(--brand-red-hover); }
 @media (max-width: 720px) {
   main .phone-band { padding-block: 12px; }
-  main .phone-band .phone-number { padding-block: 10px; gap: 8px; }
+  main .phone-band .phone-number { gap: 8px; }
   main .phone-band .phone-label { line-height: 1.45; }
   .stage h1::before { margin-inline: auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  main .phone-band .phone-number { transition: none; }
 }
