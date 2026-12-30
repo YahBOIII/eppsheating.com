@@ -63,12 +63,7 @@
 
   const stickyActions = document.querySelector(".sticky-actions");
   if (stickyActions) {
-    const homeActions = document.querySelector('body[data-page="home"] .hero-cta');
     function updateStickyVisibility() {
-      if (homeActions && window.innerWidth > 720) {
-        stickyActions.classList.toggle("sticky-actions--hidden", homeActions.getBoundingClientRect().bottom >= 0);
-        return;
-      }
       if (window.innerWidth > 720) {
         stickyActions.classList.remove("sticky-actions--hidden");
         return;
@@ -92,15 +87,14 @@
   // Back to top button
   var backToTop = document.getElementById("backToTop");
   if (backToTop) {
-    window.addEventListener("scroll", function () {
-      if (window.scrollY > 400) {
-        backToTop.classList.add("visible");
-      } else {
-        backToTop.classList.remove("visible");
-      }
-    }, { passive: true });
+    function updateBackToTopVisibility() {
+      backToTop.classList.toggle("visible", window.scrollY > 400);
+    }
+    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+    updateBackToTopVisibility();
     backToTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     });
   }
 
