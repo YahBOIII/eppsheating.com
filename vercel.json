@@ -4,6 +4,22 @@
       "source": "/contact.html",
       "destination": "/service-request.html",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.eppscustomheating.com"
+        }
+      ],
+      "destination": "https://eppsheating.com/:path*",
+      "permanent": true
     }
   ]
 }
