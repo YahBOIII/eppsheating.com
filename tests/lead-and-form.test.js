@@ -44,3 +44,17 @@ test("email renders city and validated source, escapes content and includes repl
   assert.doesNotMatch(msg.html,/<script>/);
   assert.equal(msg.replyTo,"test@example.com");
 });
+
+test("complete browser-autofilled address is retained in email",()=>{
+  const {data}=validateRequest({...base,address:"123 Example Street",address2:"Suite 200",city:"Cary",state:"IL",postalCode:"60013-1234"});
+  assert.ok(data);
+  const msg=makeMessage(data);
+  for (const [label,value] of [["Service address","123 Example Street"],["Apartment / suite / unit","Suite 200"],["City","Cary"],["State","IL"],["ZIP Code","60013-1234"]]) {
+    assert.ok(msg.text.includes(label+": "+value));
+    assert.ok(msg.html.includes(value));
+  }
+  assert.ok(validateRequest({...base,postalCode:"60013"}).data);
+  assert.ok(validateRequest({...base,postalCode:""}).data);
+  assert.ok(validateRequest({...base,postalCode:"ABC"}).error);
+  assert.ok(validateRequest({...base,postalCode:"123456"}).error);
+});

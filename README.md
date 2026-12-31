@@ -45,7 +45,7 @@ GitHub Actions checks local links (including fragments, asset and form prefill r
 
 ### Service request attribution
 
-The form accepts a phone number or email, validates the service selection and field sizes, and captures the optional city. The API only sends real email when Vercel identifies the deployment as production. A preview validates the request and reports success without sending mail.
+The form accepts a phone number or email, validates the service selection and field sizes, and captures the optional street address, unit, city, state and ZIP Code. The API only sends real email when Vercel identifies the deployment as production. A preview validates the request and reports success without sending mail.
 
 The site carries only allowlisted campaign labels through ordinary same-site links, without cookies, persistent visitor identifiers, ad click IDs, or raw referrer URLs. Supported examples:
 

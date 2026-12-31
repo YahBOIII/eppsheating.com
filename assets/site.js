@@ -122,13 +122,17 @@ import {getAttribution, attributedLink} from "./lead-attribution.js";
     const requestedService = params.get("service");
     const cityField = serviceForm.querySelector("#city");
     const requestedCity = params.get("city");
+    const stateField = serviceForm.querySelector("#state");
     const phoneField = serviceForm.querySelector("#phone");
     const emailField = serviceForm.querySelector("#email");
     // Prefill only values represented in the service dropdown or the bounded city field.
     if (requestedCity && requestedCity.length <= 100 && /^[\p{L}\p{N} .'-]+$/u.test(requestedCity)) {
       cityField.value = requestedCity;
+      // City links on this site refer to Illinois service areas. Saved browser addresses can override this.
+      if (stateField && !stateField.value) stateField.value = "IL";
     }
     const initialCity = cityField.value;
+    const initialState = stateField?.value || "";
     function syncContactValidity() {
       const missing = !phoneField.value.trim() && !emailField.value.trim();
       phoneField.setCustomValidity(missing ? "Please provide a phone number or email address." : "");
@@ -181,6 +185,7 @@ import {getAttribution, attributedLink} from "./lead-attribution.js";
 
         serviceForm.reset();
         cityField.value = initialCity;
+        if (stateField) stateField.value = initialState;
         phoneField.setCustomValidity("");
         if (requestedService && serviceField && Array.from(serviceField.options).some(option => option.value === requestedService)) {
           serviceField.value = requestedService;
