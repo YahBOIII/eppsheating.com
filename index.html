@@ -201,6 +201,7 @@
   <link rel="stylesheet" href="assets/analytics.css" />
   <script defer src="assets/analytics.js"></script>
   <link rel="stylesheet" href="assets/service-detail.css" />
+  <link rel="stylesheet" href="assets/reviews.css" />
 </head>
 
 <body data-page="home">
@@ -411,28 +412,61 @@
     </section>
 
     <!-- GOOGLE REVIEWS -->
-    <section class="section alt" id="customer-reviews">
+    <section class="section alt" id="customer-reviews" aria-labelledby="reviews-heading">
       <div class="container">
         <div class="reviews-header">
           <div>
-            <h2 class="reviews-title">What Our Customers Say</h2>
+            <h2 class="reviews-title" id="reviews-heading">What Our Customers Say</h2>
             <p class="reviews-subtitle">Feedback from homeowners and businesses we’ve helped.</p>
           </div>
+          <div class="reviews-rating"><strong>4.8 <span class="review-stars" aria-hidden="true">★★★★★</span></strong><span>Google rating · 39 reviews</span><small>As of December 2026</small></div>
         </div>
-        <div class="testimonial-grid review-highlight">
-          <article class="testimonial-card">
-            <h3><a href="./boiler-repair.html">Commercial boiler and HVAC service</a></h3>
-            <blockquote>“The difference has been incredible. Every room is more comfortable, and not one employee has complained about the temperature since!”</blockquote>
-            <div class="t-reviewer">— Customer review</div>
-          </article>
-          <article class="testimonial-card review-profile">
-            <h3>Read our reviews on Google</h3>
-            <p>See our current rating and read feedback directly from customers. If we’ve helped with your heating or cooling, we’d appreciate your honest review.</p>
-            <div class="reviews-cta">
-              <a class="btn secondary" href="https://www.google.com/search?q=Epp%27s+Custom+Heating+%26+Air+Fox+River+Grove+reviews" target="_blank" rel="noopener noreferrer">Read Google Reviews</a>
-              <a class="btn sun" href="https://g.page/r/CW7P7pJElLXTEBM/review" target="_blank" rel="noopener noreferrer">Leave a Review</a>
+        <div class="review-carousel" role="region" aria-label="Selected five-star customer reviews" data-review-carousel>
+          <div class="review-controls" hidden>
+            <button type="button" class="review-control review-toggle">Pause rotation</button>
+            <div class="review-nav">
+              <button type="button" class="review-control review-prev" aria-label="Previous reviews" aria-controls="review-cards">‹</button>
+              <div class="review-dots" aria-label="Review pages"></div>
+              <button type="button" class="review-control review-next" aria-label="Next reviews" aria-controls="review-cards">›</button>
             </div>
+          </div>
+          <div class="review-cards" id="review-cards">
+          <article class="testimonial-card carousel-review" id="review-1" aria-label="Review 1 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>John Flemal</h3>
+            <blockquote><p>I highly recommend Epp’s Custom Heating and Cooling! They solved an ongoing issue with our building’s boiler system, and it’s now running better and much more efficiently.</p><details class="review-expand"><summary><span class="expand-open">Read full review</span><span class="expand-close">Show less</span></summary><div class="review-remainder"><p>Their recommendation to install new thermostats was an absolute game changer.</p><p>Our building has a somewhat complicated setup, with a boiler that heats the entire building and a separate HVAC system for our salon. They took the time to understand how both systems work together and offered practical advice on adjusting vents and using different filters.</p><p>The difference has been incredible. Every room is more comfortable, and not one employee has complained about the temperature since!</p><p>It’s refreshing to work with a company that not only fixes problems but also takes the time to educate you on how to get the most out of your existing equipment. Knowledgeable, honest, and genuinely helpful. I’m so glad we found them!</p></div></details></blockquote>
           </article>
+          <article class="testimonial-card carousel-review" id="review-2" aria-label="Review 2 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>Tom Hurley</h3>
+            <blockquote><p>Great Service ! Updated my very old AC with new. It's so quiet and cold. Love it !<br>Bill and Bob had it replaced in a day. Thanks !</p></blockquote>
+          </article>
+          <article class="testimonial-card carousel-review" id="review-3" aria-label="Review 3 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>John Guerrera</h3>
+            <blockquote><p>I've been working with Bill since moving to the suburbs in 2006 and he's always come through with timely and professional service!</p><details class="review-expand"><summary><span class="expand-open">Read full review</span><span class="expand-close">Show less</span></summary><div class="review-remainder"><p>Bill handles all our HVAC needs at both our rental property and primary residence. Last winter when the furnace failed at our rental property he had a new unit installed and heat running within 24 hours. Our tenants always complement Bill's work and professionalism.</p><p>A couple weeks ago during a heatwave the AC went out at our house. Bill came through as always and provided a temporary fix to get our AC working the same day we called. Bill determined we needed to replace our 20 year old HVAC system and did an excellent job of explaining all options and selecting the optimal solution.</p><p>Bill provided us with a project price and stuck to his original proposal in spite of incurring additional costs during the project.</p><p>We were out of town when Bill and his team did the installation. Epp's is the only contractor I would trust to do work at our house while we are away. When we came back everything was complete and the area where they worked was spotless!</p><p>The end result was amazing as can be seen in the attached pictures. Our new HVAC system is running perfectly throughout our house!</p><p>We would strongly recommend Epp's Custom Heating and Air for any HVAC needs!</p></div></details></blockquote>
+          </article>
+          <article class="testimonial-card carousel-review" id="review-4" aria-label="Review 4 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>Anonymous</h3>
+            <blockquote><p>We needed a new HVAC. We were referred by neighbors. We were happy with the estimate. The result was beyond our expectations!!</p><details class="review-expand"><summary><span class="expand-open">Read full review</span><span class="expand-close">Show less</span></summary><div class="review-remainder"><p>Attention was paid to every detail. Work was completed in a timely manner. Bill and Bob were a pleasure to work with.Bill is a long time FRG resident and we are as well. We would definitely recommend Epps Heating &amp;Air. 👍</p></div></details></blockquote>
+          </article>
+          <article class="testimonial-card carousel-review" id="review-5" aria-label="Review 5 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>Matt</h3>
+            <blockquote><p>GREAT experience with Epp's Heating &amp; Cooling. Bill was a great guy to do business with and Bill and Bob do great work! I couldn't be happier with the fantastic service and quality that I received from Epp's!</p><details class="review-expand"><summary><span class="expand-open">Read full review</span><span class="expand-close">Show less</span></summary><div class="review-remainder"><p>I HIGHLY RECOMMEND them to anyone looking for any sort of HVAC work. Bill even threw in some extra work to make the installation connect to my existing system, beyond what was originally quoted (NO EXTRA CHARGE). He definitely walked into a mess of a system and left us feeling like we got the best of the best and tip-top service, when they were done! Their prices are also VERY fair, compared to the multiple other quotes that we received. Will absolutely take all future HVAC needs right to Epp's! Thanks!!!</p></div></details></blockquote>
+          </article>
+          <article class="testimonial-card carousel-review" id="review-6" aria-label="Review 6 of 6">
+            <div class="review-card-top"><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-source">Google review</span></div>
+            <h3>Mike Karls</h3>
+            <blockquote><p>Bill is a gem of a human being! Friday and Saturday we had a huge snowstorm and my furnace went out and temperature in my house was 50 degrees.</p><details class="review-expand"><summary><span class="expand-open">Read full review</span><span class="expand-close">Show less</span></summary><div class="review-remainder"><p>Bill was unable to stop by because the roads were closed but he took 2 hours out of his day to walk me through troubleshooting my HVAC error code via the phone. With his expertise and patience, he was able to help me fix the issue and get my furnace back up and running! Can't say enough what a great LOCAL &amp; INDEPENDENT business Bill runs. Thank you again!!!!</p></div></details></blockquote>
+          </article>
+          </div>
+          <p class="review-status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="reviews-cta">
+          <a class="btn secondary" href="https://www.google.com/search?q=Epp%27s+Custom+Heating+%26+Air+Fox+River+Grove+reviews" target="_blank" rel="noopener noreferrer">Read All Google Reviews</a>
+          <a class="btn sun" href="https://g.page/r/CW7P7pJElLXTEBM/review" target="_blank" rel="noopener noreferrer">Leave a Review</a>
         </div>
       </div>
     </section>
@@ -557,5 +591,6 @@
   <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8679;</button>
 
   <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/reviews.js"></script>
 </body>
 </html>
