@@ -49,6 +49,7 @@ class Page(HTMLParser):
 pages = {p.name:Page(p) for p in PAGES}
 canonical = {name: BASE + ("/" if name=="index.html" else "/"+name) for name in pages if name!="contact.html"}
 titles, descriptions, external = {}, {}, set()
+business_reference = next(s for s in pages["index.html"].schemas if s.get("@type")=="HVACBusiness")
 link_count = 0
 def check_link(page, raw):
     global link_count
@@ -91,6 +92,11 @@ for name,p in pages.items():
         business=[s for s in p.schemas if s.get("@type")=="HVACBusiness"]
         if len(business)!=1 or business[0].get("@id")!=BASE+"/#business" or business[0].get("url")!=BASE+"/":
             error(name,"missing/inconsistent HVACBusiness identity")
+        else:
+            for key in ("name","telephone","email","address","areaServed","logo","hasOfferCatalog"):
+                if business[0].get(key)!=business_reference.get(key): error(name,f"inconsistent business {key}")
+            for key in ("geo","priceRange","aggregateRating","review","openingHours","openingHoursSpecification"):
+                if key in business[0]: error(name,f"unverified business property {key}")
     for schema in p.schemas:
         if schema.get("@context")!="https://schema.org" or not schema.get("@type"): error(name,"invalid schema identity")
         if schema.get("@type")=="Service":
