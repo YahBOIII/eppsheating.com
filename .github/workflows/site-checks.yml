@@ -20,4 +20,5 @@ jobs:
         run: |
           node --check assets/site.js
           node --check assets/analytics.js
+          node --check assets/reviews.js
           node --check api/service-request.js
