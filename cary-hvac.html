@@ -29,7 +29,7 @@
   
   
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
   <link rel="stylesheet" href="assets/design-system.css" />
   
   <!-- Cookieless, production-only Vercel Web Analytics. -->
@@ -247,9 +247,10 @@
 }
   </script>
   <link rel="stylesheet" href="assets/service-detail.css" />
+  <link rel="stylesheet" href="assets/city-landing.css" />
 </head>
 
-<body data-page="cary-hvac">
+<body data-page="cary-hvac" class="city-landing">
   <div class="topbar">
     <div class="container"><div class="row">
       <div><strong>24/7 Service Available</strong> • Licensed • Bonded • Insured</div>
@@ -332,39 +333,188 @@
       </div>
     </div>
 
-    <section class="page-intro service-detail-hero"><div class="container">
-      <div class="service-breadcrumb" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Cary, IL</span></div>
-      <div class="service-hero-grid"><div>
-        <h1>HVAC Repair &amp; Installation in Cary, IL</h1>
-        <p class="subhead">Whether your furnace stops heating, your A/C struggles to keep up, or an addition needs its own temperature control, our team can help you evaluate your options. We serve Cary from nearby Fox River Grove.</p>
-        <div class="service-hero-actions"><a class="btn sun" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn secondary" href="sms:+18475168221">Text Us</a><a class="btn primary" href="./service-request.html?city=Cary">Request Service in Cary</a></div>
-      </div><div class="service-detail-icon"><img src="assets/modernHeating.webp" alt="" width="110" height="110" decoding="async" /></div></div>
+    <section class="stage">
+      <div class="city-breadcrumb wrap" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Cary, IL</span></div>
+      <div class="wrap arrangement">
+        <div class="intro">
+          <div class="kicker">Residential &amp; Commercial</div>
+          <h1>HVAC Repair &amp; Installation <span>in <b>Cary, IL</b></span></h1>
+          <p class="subhead">Family-owned heating and cooling service for Cary homes and businesses, from nearby Fox River Grove. <strong>40+ years of local experience.</strong></p>
+          <div class="hero-cta">
+            <a class="btn sun" href="tel:+18475168221">Call: (847) 516-8221</a>
+            <a class="btn secondary" href="sms:+18475168221">Text Us</a>
+            <a class="btn primary" href="./service-request.html?city=Cary">Request Service</a>
+          </div>
+        </div>
+
+        <a class="duo" href="./about.html" aria-label="About Epp’s Custom Heating &amp; Air">
+          <img class="van" src="assets/transit.pel.webp" width="1140" height="937"
+               srcset="assets/transit.pel-small.webp 570w, assets/transit.pel.webp 1140w" sizes="(max-width: 720px) 95vw, 50vw" fetchpriority="high" decoding="async" alt="Epp’s Custom Heating &amp; Air service van in Fox River Grove" />
+        </a>
+
+        <div class="stat-panel" aria-label="Why choose Epp's Custom Heating and Air">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span class="stat-copy">
+                <strong class="stat-value">24/7</strong>
+                <span class="stat-label">Emergency service available</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✦</span>
+              <span class="stat-copy">
+                <strong class="stat-value">40+ Years</strong>
+                <span class="stat-label">Local HVAC experience</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">★</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Reviews</strong>
+                <span class="stat-label"><a href="#customer-reviews">Customer feedback on Google</a></span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✓</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Licensed</strong>
+                <span class="stat-label">Bonded &amp; insured</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="expectations">
+      <aside class="expect" aria-labelledby="expect-title">
+        <div class="expect-heading">
+          <h2 id="expect-title">What to expect</h2>
+          <p>Fast response, honest communication, and quality workmanship.</p>
+        </div>
+        <ul class="expect-points" role="list">
+          <li class="expect-point"><span aria-hidden="true">✓</span> We diagnose the issue and explain your options.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Straightforward pricing with no pressure.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Clean work and a final walkthrough.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="section alt city-services"><div class="container">
+      <div class="city-section-heading"><h2>Heating &amp; Cooling Services in Cary, IL</h2><p>From urgent repairs to planned equipment upgrades, find the right service for your home or business.</p></div>
+      <div class="city-service-grid">
+        <article class="panel city-service-card">
+          <img src="assets/modernHeating.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Furnace repair &amp; replacement</h3><p>From no-heat calls to short cycling and uneven temperatures, we diagnose furnace issues and discuss repair or replacement options.</p>
+          <a class="service-text-link" href="./furnace-repair.html">Explore furnace service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Heating">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernAC.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Air conditioning repair</h3><p>If your A/C runs without cooling or struggles to keep up, we can assess the equipment and help restore comfort.</p>
+          <a class="service-text-link" href="./ac-repair.html">Explore A/C service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Air%20Conditioning">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernMini.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Ductless mini-splits</h3><p>Consider ductless heating and cooling for additions, sunrooms or rooms without suitable ductwork.</p>
+          <a class="service-text-link" href="./services.html">Explore all services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Mini-Splits%20%2F%20Ductless">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernWater.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Boiler service</h3><p>We diagnose boiler and heating controls issues, including cold radiators and uneven heat in homes and businesses.</p>
+          <a class="service-text-link" href="./boiler-repair.html">Explore boiler service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Boiler">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernTuneUp.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Seasonal HVAC maintenance</h3><p>Plan a tune-up before heating or cooling season to discuss equipment condition and recurring performance concerns.</p>
+          <a class="service-text-link" href="./tips.html">Read maintenance tips &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Tune-Up">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernQuality.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Indoor air quality</h3><p>Ask about filtration, airflow and indoor comfort solutions suited to your existing equipment and property.</p>
+          <a class="service-text-link" href="./services.html">Explore comfort services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Cary&amp;service=Indoor%20Air%20Quality">Request service</a>
+        </article>
+      </div>
+      <div class="cta-actions"><a class="btn secondary" href="./services.html">View All HVAC Services</a></div>
     </div></section>
-    <section class="section alt service-detail-section"><div class="container">
-      <h2>Heating and cooling help for Cary homes and businesses</h2><div class="service-work-grid">
-        <article class="panel service-work-item"><h3>Furnace repair and replacement</h3><p>When the furnace runs but rooms stay cold, starts and stops repeatedly, or won’t start, we can investigate the controls, airflow and equipment condition. Explore <a href="./furnace-repair.html">furnace repair and installation</a> before deciding whether replacement makes sense.</p></article>
-        <article class="panel service-work-item"><h3>Air conditioning service</h3><p>If your system runs without cooling the house, or certain rooms stay warmer than others, we can assess the cooling system and discuss repairs. Learn about <a href="./ac-repair.html">air conditioning repair</a>.</p></article>
-        <article class="panel service-work-item"><h3>Ductless comfort for individual rooms</h3><p>For a room addition, sunroom or other space without suitable ductwork, ask about ductless mini-splits. We can discuss the layout, heating and cooling needs and whether the existing system could be a better fit.</p></article>
+
+    <section class="section city-company"><div class="container">
+      <div class="city-company-grid">
+        <img src="assets/bobby.transit.webp" alt="Epp’s Custom Heating &amp; Air team with a company service vehicle" width="1200" height="907" loading="lazy" decoding="async" />
+        <div>
+          <h2>A Local HVAC Company You Can Count On</h2>
+          <p>Our family-owned business is based in neighboring Fox River Grove and serves Cary and surrounding communities. We help homeowners and businesses understand what is happening with their equipment and choose a practical solution.</p>
+          <ul class="check-list"><li>Honest diagnostics and clear options</li><li>Respect for your home or business</li><li>Licensed, bonded and insured</li><li>Residential and commercial service</li></ul>
+          <div class="city-company-actions"><a class="btn primary" href="./service-request.html?city=Cary">Request Service</a><a class="service-text-link" href="./about.html">Meet Epp’s &rarr;</a></div>
+        </div>
       </div>
     </div></section>
+
+    <section class="section alt" id="customer-reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <h2 class="reviews-title">What Our Customers Say</h2>
+            <p class="reviews-subtitle">Feedback from homeowners and businesses across our service area.</p>
+          </div>
+        </div>
+        <div class="testimonial-grid review-highlight">
+          <article class="testimonial-card">
+            <h3><a href="./boiler-repair.html">Commercial boiler and HVAC service</a></h3>
+            <blockquote>“The difference has been incredible. Every room is more comfortable, and not one employee has complained about the temperature since!”</blockquote>
+            <div class="t-reviewer">— Epp’s customer review</div>
+          </article>
+          <article class="testimonial-card review-profile">
+            <h3>Read our reviews on Google</h3>
+            <p>See our current rating and read feedback directly from customers. If we’ve helped with your heating or cooling, we’d appreciate your honest review.</p>
+            <div class="reviews-cta">
+              <a class="btn secondary" href="https://www.google.com/search?q=Epp%27s+Custom+Heating+%26+Air+Fox+River+Grove+reviews" target="_blank" rel="noopener noreferrer">Read Google Reviews</a>
+              <a class="btn sun" href="https://g.page/r/CW7P7pJElLXTEBM/review" target="_blank" rel="noopener noreferrer">Leave a Review</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="emergency-band">
+      <div class="container">
+        <h2>No Heat or A/C in Cary?</h2>
+        <p>Call or text our 24/7 service number to discuss your situation and technician availability. Learn more about <a href="./emergency-hvac.html">emergency HVAC service</a>.</p>
+        <div class="cta-actions">
+          <a class="btn white" href="tel:+18475168221">&#128222; Call (847) 516-8221</a>
+          <a class="btn dark" href="sms:+18475168221">&#128172; Text Us Now</a>
+        </div>
+      </div>
+    </div>
+
     <section class="section service-detail-section"><div class="container">
       <div class="service-detail-grid">
         <article class="panel"><h2>Planning heating upgrades in Cary</h2><p>When replacing older equipment, tell us about rooms that have never felt comfortable, renovations and changes to the home. The right approach depends on heating and cooling needs and the distribution system, not just the size of the existing equipment. If you want to compare installation options, request an estimate.</p><a class="service-text-link" href="./service-request.html?city=Cary&amp;service=Estimate">Request an estimate in Cary &rarr;</a></article>
-        <aside class="panel service-detail-trust"><h2>Local service from Epp’s</h2><ul class="service-problems"><li>Family-owned and independent for 40+ years</li><li>Residential and commercial HVAC</li><li>Licensed, bonded and insured</li><li>24/7 service available; call to confirm availability</li></ul><a class="service-text-link" href="./about.html">About Epp’s &rarr;</a></aside>
+        <aside class="panel service-detail-trust"><h2>Choosing the right system</h2><ul class="service-problems"><li>Equipment age, condition and repair history</li><li>Rooms with uneven temperatures</li><li>Existing ductwork and heating distribution</li><li>Comfort priorities and available options</li></ul><a class="service-text-link" href="./furnace-repair.html">Explore furnace installation &rarr;</a></aside>
       </div>
     </div></section>
+
     <section class="section alt service-detail-section"><div class="container">
-      <h2>HVAC questions in Cary</h2>
+      <h2>Frequently Asked HVAC Questions in Cary</h2>
       <div class="service-faqs">
         <details class="panel"><summary>Do you offer furnace tune-ups in Cary?</summary><p>Yes, ask about seasonal maintenance or a clean check before the heating season. Tell us which equipment you have when you request service.</p></details>
         <details class="panel"><summary>Can I request an estimate for a ductless system?</summary><p>Yes. Include the rooms you want to heat or cool, whether they have existing ductwork and your preferred contact method. We can discuss options for your property.</p></details>
         <details class="panel"><summary>How do I schedule service in Cary?</summary><p>Call or text (847) 516-8221 or submit a request online. Include your service address, equipment type and the symptoms you are experiencing. We’ll confirm availability for your property.</p></details>
+        <details class="panel"><summary>Do you provide emergency heating and cooling service in Cary?</summary><p>Yes. Call or text our 24/7 service number to discuss the problem and confirm availability.</p></details>
+        <details class="panel"><summary>Should I repair or replace my HVAC equipment?</summary><p>We consider equipment condition, repair cost, comfort and recurring issues before recommending a solution. Request an assessment or estimate to discuss the options.</p></details>
       </div>
       <a class="service-text-link" href="./service-areas.html">See all communities we serve &rarr;</a>
     </div></section>
+
     <div class="cta-band"><div class="container">
       <h2>Need HVAC service in Cary?</h2><p>Call or text us, or send a service request with your city already selected.</p>
-      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Cary&amp;service=Heating">Request Heating Service</a></div>
+      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Cary">Request Service</a></div>
     </div></div>
   </main>
 
