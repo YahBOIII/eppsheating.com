@@ -343,7 +343,7 @@ body[data-page="services"] .service-icon-image { object-fit: contain; border-rad
 }
 
 /* Service discovery and request form refinements. Existing artwork and branding stay intact. */
-body[data-page="home"] .services-offers-intro { max-width: 840px; }
+body[data-page="home"] .services-offers-intro { max-width: 840px; margin-inline: auto; }
 body[data-page="home"] .services-offers-copy { max-width: 720px; font-weight: 400; }
 .home-service-grid {
   display: grid;
