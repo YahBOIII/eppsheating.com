@@ -58,3 +58,20 @@ test("complete browser-autofilled address is retained in email",()=>{
   assert.ok(validateRequest({...base,postalCode:"ABC"}).error);
   assert.ok(validateRequest({...base,postalCode:"123456"}).error);
 });
+
+test("local landing pages preserve original attribution and complete city prefill",()=>{
+  for (const [slug, city] of [["cary-hvac","Cary"],["barrington-hvac","Barrington"],["crystal-lake-hvac","Crystal Lake"]]) {
+    const landing = "/"+slug+".html";
+    const a=getAttribution(site+landing+"?utm_source=google&utm_medium=cpc&utm_campaign=heating-repair","");
+    assert.equal(a.landing,landing);
+    const next=attributedLink("/furnace-repair.html",site+landing,a);
+    const fromService=getAttribution(site+next,site+landing);
+    const form=attributedLink("/service-request.html?city="+encodeURIComponent(city)+"&service=Heating",site+next,fromService);
+    const url=new URL(form,site);
+    assert.equal(url.searchParams.get("city"),city);
+    assert.equal(url.searchParams.get("service"),"Heating");
+    assert.deepEqual(getAttribution(url.href,site+next),a);
+    assert.ok(makeMessage(validateRequest({...base,city,attribution:a}).data).text.includes("Landing page: "+landing));
+    assert.equal(attributedLink(landing,site+"/",a).split("?")[0],landing);
+  }
+});

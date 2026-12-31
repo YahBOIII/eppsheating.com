@@ -3,7 +3,7 @@
 export const SOURCES = new Set(["google","google_business_profile","chatgpt","bing","facebook","instagram","newsletter"]);
 export const MEDIUMS = new Set(["cpc","paid_search","paid_social","referral","email","organic","display","search_unclassified"]);
 export const CAMPAIGNS = new Set(["heating-repair","ac-repair","emergency-hvac","brand","winter-heating","business-profile"]);
-export const PAGES = new Set(["/","/index.html","/services.html","/furnace-repair.html","/boiler-repair.html","/emergency-hvac.html","/ac-repair.html","/service-request.html","/service-areas.html","/about.html","/faq.html","/tips.html","/privacy.html"]);
+export const PAGES = new Set(["/","/index.html","/services.html","/furnace-repair.html","/boiler-repair.html","/emergency-hvac.html","/ac-repair.html","/service-request.html","/service-areas.html","/about.html","/faq.html","/tips.html","/privacy.html","/cary-hvac.html","/barrington-hvac.html","/crystal-lake-hvac.html"]);
 
 function allowed(set, value) {
   return typeof value === "string" && set.has(value) ? value : "";

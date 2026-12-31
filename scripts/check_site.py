@@ -104,7 +104,27 @@ for name,p in pages.items():
         if schema.get("@type")=="BreadcrumbList":
             for item in schema.get("itemListElement",[]):
                 if isinstance(item.get("item"),str): check_link(name,item["item"])
-    if name in ("furnace-repair.html","boiler-repair.html","emergency-hvac.html","ac-repair.html") and not any(s.get("@type")=="Service" for s in p.schemas): error(name,"missing Service schema")
+    if name in ("furnace-repair.html","boiler-repair.html","emergency-hvac.html","ac-repair.html","cary-hvac.html","barrington-hvac.html","crystal-lake-hvac.html") and not any(s.get("@type")=="Service" for s in p.schemas): error(name,"missing Service schema")
+# Local service pages must be discoverable, correctly identify their service area,
+# and retain city-specific request links without inventing separate business locations.
+for slug,city in (("cary-hvac","Cary"),("barrington-hvac","Barrington"),("crystal-lake-hvac","Crystal Lake")):
+    name=slug+".html"
+    if name not in pages:
+        error(name,"missing local service page"); continue
+    p=pages[name]
+    service=[s for s in p.schemas if s.get("@type")=="Service"]
+    if len(service)!=1 or service[0].get("areaServed")!={"@type":"City","name":city+", IL"}:
+        error(name,"incorrect city-specific Service schema")
+    crumbs=[s for s in p.schemas if s.get("@type")=="BreadcrumbList"]
+    if len(crumbs)!=1 or [i.get("item") for i in crumbs[0].get("itemListElement",[])]!=[BASE+"/",BASE+"/service-areas.html",canonical[name]]:
+        error(name,"incorrect location breadcrumb hierarchy")
+    if not any(urlsplit(h).path.lstrip("./")=="service-request.html" and parse_qs(urlsplit(h).query).get("city")==[city] for h in p.links):
+        error(name,"missing city-prefilled service request")
+    for source in ("index.html","service-areas.html"):
+        if not any(urlsplit(h).path.lstrip("./")==name for h in pages[source].links):
+            error(source,f"missing contextual link to {name}")
+    for script,needle in (("lead-attribution.js",f'"/{name}"'),("analytics.js",f'"{slug}"')):
+        if needle not in (ROOT/"assets"/script).read_text(): error(name,f"missing {script} registration")
 try:
     root=ET.parse(ROOT/"sitemap.xml")
     locations=[n.text for n in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
