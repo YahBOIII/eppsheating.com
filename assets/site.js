@@ -1,4 +1,5 @@
 import {getAttribution, attributedLink} from "./lead-attribution.js";
+import {applyRequestPrefill} from "./request-prefill.js";
 
 (function () {
   function optedOut() {
@@ -115,34 +116,17 @@ import {getAttribution, attributedLink} from "./lead-attribution.js";
 
   const serviceForm = document.querySelector("#serviceForm");
   if (serviceForm) {
-    const serviceField = serviceForm.querySelector("#service");
     const submitButton = serviceForm.querySelector('button[type="submit"]');
     const statusElement = document.querySelector("#formStatus");
-    const params = new URLSearchParams(window.location.search);
-    const requestedService = params.get("service");
-    const cityField = serviceForm.querySelector("#city");
-    const requestedCity = params.get("city");
-    const stateField = serviceForm.querySelector("#state");
     const phoneField = serviceForm.querySelector("#phone");
     const emailField = serviceForm.querySelector("#email");
-    // Prefill only values represented in the service dropdown or the bounded city field.
-    if (requestedCity && requestedCity.length <= 100 && /^[\p{L}\p{N} .'-]+$/u.test(requestedCity)) {
-      cityField.value = requestedCity;
-      // City links on this site refer to Illinois service areas. Saved browser addresses can override this.
-      if (stateField && !stateField.value) stateField.value = "IL";
-    }
-    const initialCity = cityField.value;
-    const initialState = stateField?.value || "";
+    applyRequestPrefill(serviceForm, window.location.search);
     function syncContactValidity() {
       const missing = !phoneField.value.trim() && !emailField.value.trim();
       phoneField.setCustomValidity(missing ? "Please provide a phone number or email address." : "");
     }
     phoneField.addEventListener("input",syncContactValidity);
     emailField.addEventListener("input",syncContactValidity);
-
-    if (requestedService && serviceField && Array.from(serviceField.options).some(option => option.value === requestedService)) {
-      serviceField.value = requestedService;
-    }
 
     let submitting = false;
     serviceForm.addEventListener("submit", async function (event) {
@@ -184,12 +168,8 @@ import {getAttribution, attributedLink} from "./lead-attribution.js";
         }
 
         serviceForm.reset();
-        cityField.value = initialCity;
-        if (stateField) stateField.value = initialState;
         phoneField.setCustomValidity("");
-        if (requestedService && serviceField && Array.from(serviceField.options).some(option => option.value === requestedService)) {
-          serviceField.value = requestedService;
-        }
+        applyRequestPrefill(serviceForm, window.location.search);
         setFormStatus(statusElement, result.message || "Your request has been submitted. We’ll contact you soon.", "success");
         if (!result.preview && typeof result.message === "string" && result.message.length > 0) {
           window.eppsAnalytics?.track("generate_lead",{service:payload.service});
