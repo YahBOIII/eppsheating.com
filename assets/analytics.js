@@ -10,7 +10,7 @@
     catch (_) { return false; }
   };
   const eventNames = new Set(["click_to_call","click_to_text","request_click","form_start","generate_lead","google_reviews_click","leave_review_click","service_select","service_area_select","service_view"]);
-  const pageNames = new Set(["home","services","furnace-repair","boiler-repair","emergency-hvac","ac-repair","service-request","areas","about","faq","tips","privacy"]);
+  const pageNames = new Set(["home","services","furnace-repair","boiler-repair","emergency-hvac","ac-repair","service-request","areas","about","faq","tips","privacy","cary-hvac","barrington-hvac","crystal-lake-hvac"]);
   const serviceNames = new Set(["Heating","Air Conditioning","Boiler","Emergency HVAC","Water Heater","Tune-Up","Estimate","Indoor Air Quality","Plumbing & Gas Piping","Electrical","Mini-Splits / Ductless","Ducts & Ventilation","Other"]);
   const placements = new Set(["quick_actions","phone_banner","header","footer","main"]);
   const campaignSources = new Set(["google","google_business_profile","chatgpt","bing","facebook","instagram","newsletter"]);
@@ -41,7 +41,7 @@
     try {
       const url = new URL(event.url,location.origin);
       if (url.origin !== location.origin) return null;
-      if (!/^\/(?:index\.html|services\.html|furnace-repair\.html|boiler-repair\.html|emergency-hvac\.html|ac-repair\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return null;
+      if (!/^\/(?:index\.html|services\.html|furnace-repair\.html|boiler-repair\.html|emergency-hvac\.html|ac-repair\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html|cary-hvac\.html|barrington-hvac\.html|crystal-lake-hvac\.html)?$/.test(url.pathname)) return null;
       // Vercel includes the external document referrer on its first pageview.
       // Suppress a pageview if that referrer contains arbitrary query strings,
       // fragments or a non-root path rather than forwarding potentially private data.
@@ -85,6 +85,8 @@
       track("request_click",{placement:where,service});
       if (serviceNames.has(service)) track("service_select",{placement:where,service});
       if (url.searchParams.has("city")) track("service_area_select",{placement:where});
+    } else if (url.origin === location.origin && ["/cary-hvac.html","/barrington-hvac.html","/crystal-lake-hvac.html"].includes(url.pathname)) {
+      track("service_area_select",{placement:where});
     } else if (url.hostname === "g.page" && url.pathname.endsWith("/review")) {
       track("leave_review_click",{placement:where});
     } else if (url.hostname === "www.google.com" && url.pathname === "/search" && /reviews/i.test(url.searchParams.get("q") || "")) {
