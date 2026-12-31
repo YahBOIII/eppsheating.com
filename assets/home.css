@@ -360,3 +360,9 @@ h1 b { font-weight: inherit; display: inline-block; max-width: 100%; }
   .sticky-actions .secondary { border-color: rgba(30,111,219,.6); }
   .sticky-actions .primary { border-color: rgba(226,59,46,.6); }
 }
+
+/* Review content links to the source of the current rating, rather than implying a live score. */
+.stat-label a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.review-highlight .testimonial-card h3 { margin:0 0 12px; }
+.review-highlight .review-profile p { margin:0 0 18px; }
+.review-highlight .reviews-cta { justify-content:flex-start; margin:0; }
