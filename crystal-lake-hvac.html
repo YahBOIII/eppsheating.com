@@ -29,7 +29,7 @@
   
   
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
   <link rel="stylesheet" href="assets/design-system.css" />
   
   <!-- Cookieless, production-only Vercel Web Analytics. -->
@@ -247,9 +247,10 @@
 }
   </script>
   <link rel="stylesheet" href="assets/service-detail.css" />
+  <link rel="stylesheet" href="assets/city-landing.css" />
 </head>
 
-<body data-page="crystal-lake-hvac">
+<body data-page="crystal-lake-hvac" class="city-landing">
   <div class="topbar">
     <div class="container"><div class="row">
       <div><strong>24/7 Service Available</strong> • Licensed • Bonded • Insured</div>
@@ -332,39 +333,188 @@
       </div>
     </div>
 
-    <section class="page-intro service-detail-hero"><div class="container">
-      <div class="service-breadcrumb" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Crystal Lake, IL</span></div>
-      <div class="service-hero-grid"><div>
-        <h1>HVAC Repair &amp; Installation in Crystal Lake, IL</h1>
-        <p class="subhead">From an air conditioner that cannot keep up in summer to a furnace that fails during cold weather, Epp’s provides heating and cooling service for Crystal Lake homes and businesses. Our team is based in Fox River Grove.</p>
-        <div class="service-hero-actions"><a class="btn sun" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn secondary" href="sms:+18475168221">Text Us</a><a class="btn primary" href="./service-request.html?city=Crystal%20Lake">Request Service in Crystal Lake</a></div>
-      </div><div class="service-detail-icon"><img src="assets/modernAC.webp" alt="" width="110" height="110" decoding="async" /></div></div>
+    <section class="stage">
+      <div class="city-breadcrumb wrap" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Crystal Lake, IL</span></div>
+      <div class="wrap arrangement">
+        <div class="intro">
+          <div class="kicker">Residential &amp; Commercial</div>
+          <h1>HVAC Repair &amp; Installation <span>in <b>Crystal Lake, IL</b></span></h1>
+          <p class="subhead">Year-round heating and air conditioning service for Crystal Lake homes and businesses. Based in Fox River Grove, Epp’s brings <strong>40+ years of local HVAC experience.</strong></p>
+          <div class="hero-cta">
+            <a class="btn sun" href="tel:+18475168221">Call: (847) 516-8221</a>
+            <a class="btn secondary" href="sms:+18475168221">Text Us</a>
+            <a class="btn primary" href="./service-request.html?city=Crystal%20Lake">Request Service</a>
+          </div>
+        </div>
+
+        <a class="duo" href="./about.html" aria-label="About Epp’s Custom Heating &amp; Air">
+          <img class="van" src="assets/transit.pel.webp" width="1140" height="937"
+               srcset="assets/transit.pel-small.webp 570w, assets/transit.pel.webp 1140w" sizes="(max-width: 720px) 95vw, 50vw" fetchpriority="high" decoding="async" alt="Epp’s Custom Heating &amp; Air service van in Fox River Grove" />
+        </a>
+
+        <div class="stat-panel" aria-label="Why choose Epp's Custom Heating and Air">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span class="stat-copy">
+                <strong class="stat-value">24/7</strong>
+                <span class="stat-label">Emergency service available</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✦</span>
+              <span class="stat-copy">
+                <strong class="stat-value">40+ Years</strong>
+                <span class="stat-label">Local HVAC experience</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">★</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Reviews</strong>
+                <span class="stat-label"><a href="#customer-reviews">Customer feedback on Google</a></span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✓</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Licensed</strong>
+                <span class="stat-label">Bonded &amp; insured</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="expectations">
+      <aside class="expect" aria-labelledby="expect-title">
+        <div class="expect-heading">
+          <h2 id="expect-title">What to expect</h2>
+          <p>Fast response, honest communication, and quality workmanship.</p>
+        </div>
+        <ul class="expect-points" role="list">
+          <li class="expect-point"><span aria-hidden="true">✓</span> We diagnose the issue and explain your options.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Straightforward pricing with no pressure.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Clean work and a final walkthrough.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="section alt city-services"><div class="container">
+      <div class="city-section-heading"><h2>Heating &amp; Air Conditioning Services in Crystal Lake, IL</h2><p>Plan ahead for changing seasons or get help when equipment stops keeping your space comfortable.</p></div>
+      <div class="city-service-grid">
+        <article class="panel city-service-card">
+          <img src="assets/modernAC.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Air conditioning repair &amp; replacement</h3><p>Whether cooling is weak, temperatures are uneven or the A/C runs constantly, we assess the system and discuss practical solutions.</p>
+          <a class="service-text-link" href="./ac-repair.html">Explore A/C service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Air%20Conditioning">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernHeating.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Furnace repair &amp; replacement</h3><p>If heating becomes unreliable when temperatures drop, we can investigate no-heat calls, short cycling and declining performance.</p>
+          <a class="service-text-link" href="./furnace-repair.html">Explore furnace service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Heating">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernTuneUp.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Seasonal HVAC maintenance</h3><p>Consider spring A/C maintenance and fall heating service to identify concerns before the equipment sees heavy seasonal use.</p>
+          <a class="service-text-link" href="./tips.html">Read maintenance tips &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Tune-Up">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernWater.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Boiler service</h3><p>For properties with radiators or zoned hot-water heat, we can evaluate the heating equipment and discuss the affected rooms.</p>
+          <a class="service-text-link" href="./boiler-repair.html">Explore boiler service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Boiler">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernMini.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Ductless mini-splits</h3><p>Explore separate heating and cooling for a sunroom, addition or another room where the central system does not provide enough comfort.</p>
+          <a class="service-text-link" href="./services.html">Explore all services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Mini-Splits%20/%20Ductless">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernQuality.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Indoor air quality</h3><p>Ask about filtration and airflow changes if dust, stale air or differing room temperatures affect your comfort.</p>
+          <a class="service-text-link" href="./services.html">Explore comfort services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Indoor%20Air%20Quality">Request service</a>
+        </article>
+      </div>
+      <div class="cta-actions"><a class="btn secondary" href="./services.html">View All HVAC Services</a></div>
     </div></section>
-    <section class="section alt service-detail-section"><div class="container">
-      <h2>HVAC service for Crystal Lake through every season</h2><div class="service-work-grid">
-        <article class="panel service-work-item"><h3>A/C repair and cooling performance</h3><p>An air conditioner that runs constantly, delivers warm air or produces uneven temperatures may need diagnosis. See <a href="./ac-repair.html">A/C repair and installation</a> for common warning signs and replacement considerations.</p></article>
-        <article class="panel service-work-item"><h3>Heating and no-heat service</h3><p>If the furnace cannot reach the thermostat setting or repeatedly shuts down, we can help assess the cause. Learn about <a href="./furnace-repair.html">furnace repair</a> or call us about <a href="./emergency-hvac.html">emergency HVAC availability</a> when your system stops working.</p></article>
-        <article class="panel service-work-item"><h3>Seasonal HVAC maintenance</h3><p>Scheduling a cooling or heating tune-up ahead of peak demand can help identify problems before the season gets busy. Ask about maintenance for the type of equipment you have, and see our <a href="./tips.html">HVAC maintenance tips</a> for routine care.</p></article>
+
+    <section class="section city-company"><div class="container">
+      <div class="city-company-grid">
+        <img src="assets/bobby.transit.webp" alt="Epp’s Custom Heating &amp; Air team with a company service vehicle" width="1200" height="907" loading="lazy" decoding="async" />
+        <div>
+          <h2>A Local HVAC Company You Can Count On</h2>
+          <p>Epp’s serves Crystal Lake from our family-owned business in Fox River Grove. If your home or business struggles to stay comfortable through the changing seasons, we can help evaluate the equipment, airflow and controls, then explain the repair or replacement options.</p>
+          <ul class="check-list"><li>Honest diagnostics and clear options</li><li>Respect for your home or business</li><li>Licensed, bonded and insured</li><li>Residential and commercial service</li></ul>
+          <div class="city-company-actions"><a class="btn primary" href="./service-request.html?city=Crystal%20Lake">Request Service</a><a class="service-text-link" href="./about.html">Meet Epp’s &rarr;</a></div>
+        </div>
       </div>
     </div></section>
+
+    <section class="section alt" id="customer-reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <h2 class="reviews-title">What Our Customers Say</h2>
+            <p class="reviews-subtitle">Feedback from homeowners and businesses across our service area.</p>
+          </div>
+        </div>
+        <div class="testimonial-grid review-highlight">
+          <article class="testimonial-card">
+            <h3><a href="./boiler-repair.html">Commercial boiler and HVAC service</a></h3>
+            <blockquote>“The difference has been incredible. Every room is more comfortable, and not one employee has complained about the temperature since!”</blockquote>
+            <div class="t-reviewer">— Epp’s customer review</div>
+          </article>
+          <article class="testimonial-card review-profile">
+            <h3>Read our reviews on Google</h3>
+            <p>See our current rating and read feedback directly from customers. If we’ve helped with your heating or cooling, we’d appreciate your honest review.</p>
+            <div class="reviews-cta">
+              <a class="btn secondary" href="https://www.google.com/search?q=Epp%27s+Custom+Heating+%26+Air+Fox+River+Grove+reviews" target="_blank" rel="noopener noreferrer">Read Google Reviews</a>
+              <a class="btn sun" href="https://g.page/r/CW7P7pJElLXTEBM/review" target="_blank" rel="noopener noreferrer">Leave a Review</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="emergency-band">
+      <div class="container">
+        <h2>No Heat or A/C in Crystal Lake?</h2>
+        <p>Call or text our 24/7 service number to discuss your situation and technician availability. Learn more about <a href="./emergency-hvac.html">emergency HVAC service</a>.</p>
+        <div class="cta-actions">
+          <a class="btn white" href="tel:+18475168221">&#128222; Call (847) 516-8221</a>
+          <a class="btn dark" href="sms:+18475168221">&#128172; Text Us Now</a>
+        </div>
+      </div>
+    </div>
+
     <section class="section service-detail-section"><div class="container">
       <div class="service-detail-grid">
         <article class="panel"><h2>Repair or replace an aging HVAC system?</h2><p>Before committing to replacement, consider how often the equipment needs service, whether the system is meeting your comfort needs and what the diagnosis reveals. We can discuss repair and replacement options based on your equipment, building and goals. If both heating and cooling are aging, tell us about both systems when requesting service.</p><a class="service-text-link" href="./service-request.html?city=Crystal%20Lake&amp;service=Estimate">Request an estimate in Crystal Lake &rarr;</a></article>
-        <aside class="panel service-detail-trust"><h2>Local service from Epp’s</h2><ul class="service-problems"><li>Family-owned and independent for 40+ years</li><li>Residential and commercial HVAC</li><li>Licensed, bonded and insured</li><li>24/7 service available; call to confirm availability</li></ul><a class="service-text-link" href="./about.html">About Epp’s &rarr;</a></aside>
+        <aside class="panel service-detail-trust"><h2>Planning for heating and cooling seasons</h2><ul class="service-problems"><li>Schedule maintenance before peak seasonal demand</li><li>Track recurring service issues and equipment age</li><li>Note any rooms that never reach the desired temperature</li><li>Discuss both systems if heating and cooling equipment is aging</li></ul><a class="service-text-link" href="./services.html">View all services &rarr;</a></aside>
       </div>
     </div></section>
+
     <section class="section alt service-detail-section"><div class="container">
-      <h2>HVAC questions in Crystal Lake</h2>
+      <h2>Frequently Asked HVAC Questions in Crystal Lake</h2>
       <div class="service-faqs">
         <details class="panel"><summary>Can you diagnose cooling that works in some rooms but not others?</summary><p>Yes. Describe the affected rooms, when the problem occurs and whether airflow has changed. These details can help us understand whether the issue involves equipment, controls or distribution.</p></details>
         <details class="panel"><summary>When should I schedule seasonal service in Crystal Lake?</summary><p>Consider scheduling A/C maintenance in spring and heating maintenance in fall, before demand increases. Contact us to discuss availability.</p></details>
         <details class="panel"><summary>How do I schedule service in Crystal Lake?</summary><p>Call or text (847) 516-8221 or submit a request online. Include your service address, equipment type and the symptoms you are experiencing. We’ll confirm availability for your property.</p></details>
+        <details class="panel"><summary>Can you help if my A/C stops cooling during hot weather?</summary><p>Call or text our 24/7 service number and describe the problem. We can discuss technician availability.</p></details>
+        <details class="panel"><summary>Can I schedule a furnace or A/C replacement estimate?</summary><p>Yes. Tell us what equipment you have, your comfort concerns and which changes you are considering.</p></details>
       </div>
       <a class="service-text-link" href="./service-areas.html">See all communities we serve &rarr;</a>
     </div></section>
+
     <div class="cta-band"><div class="container">
       <h2>Need HVAC service in Crystal Lake?</h2><p>Call or text us, or send a service request with your city already selected.</p>
-      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Crystal%20Lake&amp;service=Air%20Conditioning">Request Air Conditioning Service</a></div>
+      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Crystal%20Lake">Request Service</a></div>
     </div></div>
   </main>
 

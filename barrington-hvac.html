@@ -29,7 +29,7 @@
   
   
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
   <link rel="stylesheet" href="assets/design-system.css" />
   
   <!-- Cookieless, production-only Vercel Web Analytics. -->
@@ -247,9 +247,10 @@
 }
   </script>
   <link rel="stylesheet" href="assets/service-detail.css" />
+  <link rel="stylesheet" href="assets/city-landing.css" />
 </head>
 
-<body data-page="barrington-hvac">
+<body data-page="barrington-hvac" class="city-landing">
   <div class="topbar">
     <div class="container"><div class="row">
       <div><strong>24/7 Service Available</strong> • Licensed • Bonded • Insured</div>
@@ -332,39 +333,188 @@
       </div>
     </div>
 
-    <section class="page-intro service-detail-hero"><div class="container">
-      <div class="service-breadcrumb" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Barrington, IL</span></div>
-      <div class="service-hero-grid"><div>
-        <h1>HVAC Repair &amp; Installation in Barrington, IL</h1>
-        <p class="subhead">Epp’s serves Barrington homeowners and businesses from Fox River Grove. If your property has multiple heating zones, a boiler, or separate heating and cooling systems, we can help identify which equipment or controls need attention.</p>
-        <div class="service-hero-actions"><a class="btn sun" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn secondary" href="sms:+18475168221">Text Us</a><a class="btn primary" href="./service-request.html?city=Barrington">Request Service in Barrington</a></div>
-      </div><div class="service-detail-icon"><img src="assets/modernWater.webp" alt="" width="110" height="110" decoding="async" /></div></div>
+    <section class="stage">
+      <div class="city-breadcrumb wrap" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="./service-areas.html">Service Areas</a><span aria-hidden="true">/</span><span aria-current="page">Barrington, IL</span></div>
+      <div class="wrap arrangement">
+        <div class="intro">
+          <div class="kicker">Residential &amp; Commercial</div>
+          <h1>HVAC Repair &amp; Installation <span>in <b>Barrington, IL</b></span></h1>
+          <p class="subhead">Heating, cooling and boiler service for Barrington homes and businesses, from our family-owned company based in Fox River Grove. <strong>40+ years of local experience.</strong></p>
+          <div class="hero-cta">
+            <a class="btn sun" href="tel:+18475168221">Call: (847) 516-8221</a>
+            <a class="btn secondary" href="sms:+18475168221">Text Us</a>
+            <a class="btn primary" href="./service-request.html?city=Barrington">Request Service</a>
+          </div>
+        </div>
+
+        <a class="duo" href="./about.html" aria-label="About Epp’s Custom Heating &amp; Air">
+          <img class="van" src="assets/transit.pel.webp" width="1140" height="937"
+               srcset="assets/transit.pel-small.webp 570w, assets/transit.pel.webp 1140w" sizes="(max-width: 720px) 95vw, 50vw" fetchpriority="high" decoding="async" alt="Epp’s Custom Heating &amp; Air service van in Fox River Grove" />
+        </a>
+
+        <div class="stat-panel" aria-label="Why choose Epp's Custom Heating and Air">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">◷</span>
+              <span class="stat-copy">
+                <strong class="stat-value">24/7</strong>
+                <span class="stat-label">Emergency service available</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✦</span>
+              <span class="stat-copy">
+                <strong class="stat-value">40+ Years</strong>
+                <span class="stat-label">Local HVAC experience</span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">★</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Reviews</strong>
+                <span class="stat-label"><a href="#customer-reviews">Customer feedback on Google</a></span>
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">✓</span>
+              <span class="stat-copy">
+                <strong class="stat-value">Licensed</strong>
+                <span class="stat-label">Bonded &amp; insured</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="expectations">
+      <aside class="expect" aria-labelledby="expect-title">
+        <div class="expect-heading">
+          <h2 id="expect-title">What to expect</h2>
+          <p>Fast response, honest communication, and quality workmanship.</p>
+        </div>
+        <ul class="expect-points" role="list">
+          <li class="expect-point"><span aria-hidden="true">✓</span> We diagnose the issue and explain your options.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Straightforward pricing with no pressure.</li>
+          <li class="expect-point"><span aria-hidden="true">✓</span> Clean work and a final walkthrough.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="section alt city-services"><div class="container">
+      <div class="city-section-heading"><h2>Heating, Boiler &amp; Cooling Services in Barrington, IL</h2><p>From zoned heating and boiler diagnostics to air conditioning repairs, we help identify the right solution for your property.</p></div>
+      <div class="city-service-grid">
+        <article class="panel city-service-card">
+          <img src="assets/modernWater.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Boiler repair &amp; heating zones</h3><p>When radiators or certain rooms stay cold, we can evaluate hot-water circulation, thermostats and zone controls as appropriate.</p>
+          <a class="service-text-link" href="./boiler-repair.html">Explore boiler service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Boiler">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernHeating.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Furnace repair &amp; replacement</h3><p>If your forced-air system shuts down repeatedly or cannot maintain comfort, we investigate controls, airflow and equipment condition.</p>
+          <a class="service-text-link" href="./furnace-repair.html">Explore furnace service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Heating">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernAC.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Air conditioning repair</h3><p>We help diagnose cooling problems in residential and commercial spaces, including rooms that remain warm despite the system running.</p>
+          <a class="service-text-link" href="./ac-repair.html">Explore A/C service &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Air%20Conditioning">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernMini.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Ductless mini-splits</h3><p>Ask about ductless comfort for an addition, an office or a space that is difficult to condition with the main system.</p>
+          <a class="service-text-link" href="./services.html">Explore all services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Mini-Splits%20/%20Ductless">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernTuneUp.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>HVAC maintenance</h3><p>For homes and businesses with multiple systems, discuss a maintenance schedule suited to the equipment and property needs.</p>
+          <a class="service-text-link" href="./tips.html">Read maintenance tips &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Tune-Up">Request service</a>
+        </article>
+        <article class="panel city-service-card">
+          <img src="assets/modernQuality.webp" width="110" height="110" loading="lazy" decoding="async" alt="" />
+          <h3>Indoor air quality &amp; comfort</h3><p>When comfort varies between spaces, we can discuss filtration, airflow and how existing equipment serves those areas.</p>
+          <a class="service-text-link" href="./services.html">Explore comfort services &rarr;</a>
+          <a class="city-request-link" href="./service-request.html?city=Barrington&amp;service=Indoor%20Air%20Quality">Request service</a>
+        </article>
+      </div>
+      <div class="cta-actions"><a class="btn secondary" href="./services.html">View All HVAC Services</a></div>
     </div></section>
-    <section class="section alt service-detail-section"><div class="container">
-      <h2>Heating, boiler and cooling service for Barrington properties</h2><div class="service-work-grid">
-        <article class="panel service-work-item"><h3>Boiler repair and heating zones</h3><p>A boiler can run while individual rooms remain cold. For hot-water systems, possible factors include circulation, zone controls and thermostats. Our <a href="./boiler-repair.html">boiler repair and installation</a> page explains how we approach uneven heat.</p></article>
-        <article class="panel service-work-item"><h3>Furnace and air conditioning diagnostics</h3><p>For forced-air equipment, comfort problems can involve airflow and controls as well as the equipment itself. Learn about <a href="./furnace-repair.html">furnace repair</a> and <a href="./ac-repair.html">A/C service</a> for your property.</p></article>
-        <article class="panel service-work-item"><h3>Commercial HVAC and comfort</h3><p>If offices, shops or other spaces experience different temperatures, describe which areas are affected and how the equipment serves them. We can discuss service for residential and commercial systems without assuming they all need replacement.</p></article>
+
+    <section class="section city-company"><div class="container">
+      <div class="city-company-grid">
+        <img src="assets/bobby.transit.webp" alt="Epp’s Custom Heating &amp; Air team with a company service vehicle" width="1200" height="907" loading="lazy" decoding="async" />
+        <div>
+          <h2>A Local HVAC Company You Can Count On</h2>
+          <p>From our home base in Fox River Grove, we help Barrington homeowners, businesses and property managers understand how their heating and cooling systems work. Whether you have a single furnace or multiple comfort zones, we discuss your equipment and priorities before recommending work.</p>
+          <ul class="check-list"><li>Honest diagnostics and clear options</li><li>Respect for your home or business</li><li>Licensed, bonded and insured</li><li>Residential and commercial service</li></ul>
+          <div class="city-company-actions"><a class="btn primary" href="./service-request.html?city=Barrington">Request Service</a><a class="service-text-link" href="./about.html">Meet Epp’s &rarr;</a></div>
+        </div>
       </div>
     </div></section>
+
+    <section class="section alt" id="customer-reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <h2 class="reviews-title">What Our Customers Say</h2>
+            <p class="reviews-subtitle">Feedback from homeowners and businesses across our service area.</p>
+          </div>
+        </div>
+        <div class="testimonial-grid review-highlight">
+          <article class="testimonial-card">
+            <h3><a href="./boiler-repair.html">Commercial boiler and HVAC service</a></h3>
+            <blockquote>“The difference has been incredible. Every room is more comfortable, and not one employee has complained about the temperature since!”</blockquote>
+            <div class="t-reviewer">— Epp’s customer review</div>
+          </article>
+          <article class="testimonial-card review-profile">
+            <h3>Read our reviews on Google</h3>
+            <p>See our current rating and read feedback directly from customers. If we’ve helped with your heating or cooling, we’d appreciate your honest review.</p>
+            <div class="reviews-cta">
+              <a class="btn secondary" href="https://www.google.com/search?q=Epp%27s+Custom+Heating+%26+Air+Fox+River+Grove+reviews" target="_blank" rel="noopener noreferrer">Read Google Reviews</a>
+              <a class="btn sun" href="https://g.page/r/CW7P7pJElLXTEBM/review" target="_blank" rel="noopener noreferrer">Leave a Review</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="emergency-band">
+      <div class="container">
+        <h2>No Heat or A/C in Barrington?</h2>
+        <p>Call or text our 24/7 service number to discuss your situation and technician availability. Learn more about <a href="./emergency-hvac.html">emergency HVAC service</a>.</p>
+        <div class="cta-actions">
+          <a class="btn white" href="tel:+18475168221">&#128222; Call (847) 516-8221</a>
+          <a class="btn dark" href="sms:+18475168221">&#128172; Text Us Now</a>
+        </div>
+      </div>
+    </div>
+
     <section class="section service-detail-section"><div class="container">
       <div class="service-detail-grid">
         <article class="panel"><h2>Preparing for a commercial heating visit</h2><p>When arranging service for a multi-tenant property or business, identify the affected spaces, equipment type if known, access requirements and whether other equipment serves those rooms. One customer described improved comfort after we assessed a shared building boiler and a separate salon HVAC system; <a href="./boiler-repair.html">read about our boiler work</a> for more context.</p><a class="service-text-link" href="./service-request.html?city=Barrington&amp;service=Estimate">Request an estimate in Barrington &rarr;</a></article>
-        <aside class="panel service-detail-trust"><h2>Local service from Epp’s</h2><ul class="service-problems"><li>Family-owned and independent for 40+ years</li><li>Residential and commercial HVAC</li><li>Licensed, bonded and insured</li><li>24/7 service available; call to confirm availability</li></ul><a class="service-text-link" href="./about.html">About Epp’s &rarr;</a></aside>
+        <aside class="panel service-detail-trust"><h2>Preparing for a multi-zone service visit</h2><ul class="service-problems"><li>Identify the affected rooms or tenant spaces</li><li>Note the boiler or HVAC equipment type if known</li><li>Share any access or scheduling requirements</li><li>Describe when the issue occurs and which systems are running</li></ul><a class="service-text-link" href="./services.html">View all services &rarr;</a></aside>
       </div>
     </div></section>
+
     <section class="section alt service-detail-section"><div class="container">
-      <h2>HVAC questions in Barrington</h2>
+      <h2>Frequently Asked HVAC Questions in Barrington</h2>
       <div class="service-faqs">
         <details class="panel"><summary>Can Epp’s help with a property that has a boiler and separate A/C?</summary><p>Yes, contact us with the equipment details and which spaces are affected so we can confirm the appropriate service.</p></details>
         <details class="panel"><summary>Do you provide service to commercial properties in Barrington?</summary><p>Yes. Tell us the property type, access requirements and the heating or cooling problem when requesting service.</p></details>
         <details class="panel"><summary>How do I schedule service in Barrington?</summary><p>Call or text (847) 516-8221 or submit a request online. Include your service address, equipment type and the symptoms you are experiencing. We’ll confirm availability for your property.</p></details>
+        <details class="panel"><summary>Can you help with uneven heat in a multi-zone building?</summary><p>Yes. Tell us which zones are affected and whether other areas are heating normally. We can discuss the appropriate diagnostics.</p></details>
+        <details class="panel"><summary>Can I request an estimate for replacement equipment?</summary><p>Yes. Share the equipment details and property needs so we can discuss repair and replacement options.</p></details>
       </div>
       <a class="service-text-link" href="./service-areas.html">See all communities we serve &rarr;</a>
     </div></section>
+
     <div class="cta-band"><div class="container">
       <h2>Need HVAC service in Barrington?</h2><p>Call or text us, or send a service request with your city already selected.</p>
-      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Barrington&amp;service=Boiler">Request Boiler Service</a></div>
+      <div class="cta-actions"><a class="btn white" href="tel:+18475168221">Call (847) 516-8221</a><a class="btn white" href="sms:+18475168221">Text Us</a><a class="btn sun" href="./service-request.html?city=Barrington">Request Service</a></div>
     </div></div>
   </main>
 
