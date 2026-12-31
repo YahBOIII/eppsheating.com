@@ -304,39 +304,73 @@
     </div>
 
     <section class="page-intro"><div class="container">
-<div class="kicker">
-              <span class="pill">Online Scheduling Request</span>
-              <span>Fast Follow-Up</span>
-            </div>
-            <h1>Request HVAC Service in Fox River Grove, IL</h1>
-            <p class="subhead">
-              Use the form below to tell us what is going on. We’ll review your request and reach out to schedule service.
-              For urgent issues, call or text <strong>(847) 516-8221</strong> directly.
-            </p>
+      <h1>Request HVAC Service in Fox River Grove, IL</h1>
+      <p class="subhead">Tell us what you need and we’ll reach out to schedule service. For urgent issues, call or text <a class="intro-contact-link" href="tel:+18475168221">(847) 516-8221</a>.</p>
     </div></section>
     <section class="section alt">
       <div class="container">
         <div class="request-layout">
-          <section class="panel">
-            <p class="small request-form-copy">Fill this out and we’ll get back to you as soon as possible to schedule service. Please provide at least one contact method.</p>
+          <section class="panel request-form-panel" aria-labelledby="request-form-title">
+            <h2 id="request-form-title">Tell us about your request</h2>
+            <p class="small request-form-copy">Fields marked * are required. Please provide a phone number or email address.</p>
 
             <form id="serviceForm" class="request-form" method="POST" action="/api/service-request" novalidate>
-              <div class="form-grid">
+              <fieldset class="request-group">
+                <legend>Contact information</legend>
+                <div class="form-grid">
+                  <div class="field request-full">
+                    <label for="name">Full name *</label>
+                    <input type="text" id="name" name="name" autocomplete="section-service name" maxlength="100" required />
+                  </div>
+
+                  <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="section-service tel" maxlength="40" />
+                  </div>
+
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="section-service email" maxlength="254" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="request-group">
+                <legend>Service location</legend>
                 <div class="field">
-                  <label for="name">Name *</label>
-                  <input type="text" id="name" name="name" autocomplete="section-service name" maxlength="100" required />
+                  <label for="address">Street address</label>
+                  <input type="text" id="address" name="address" autocomplete="section-service address-line1" maxlength="200" />
                 </div>
 
                 <div class="field">
-                  <label for="phone">Phone Number</label>
-                  <input type="tel" id="phone" name="phone" autocomplete="section-service tel" maxlength="40" />
+                  <label for="address2">Apartment, Suite or Unit (optional)</label>
+                  <input type="text" id="address2" name="address2" autocomplete="section-service address-line2" maxlength="100" />
                 </div>
 
-                <div class="field">
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="email" autocomplete="section-service email" maxlength="254" />
+                <div class="address-grid">
+                  <div class="field address-city">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" autocomplete="section-service address-level2" maxlength="100" />
+                  </div>
+                  <div class="field">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" autocomplete="section-service address-level1" maxlength="50" />
+                  </div>
+                  <div class="field">
+                    <label for="postal-code">ZIP Code</label>
+                    <input type="text" id="postal-code" name="postalCode" autocomplete="section-service postal-code" inputmode="numeric" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter a 5-digit ZIP Code or ZIP+4" />
+                  </div>
                 </div>
 
+              </fieldset>
+
+              <div class="field field-hidden" aria-hidden="true">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <fieldset class="request-group">
+                <legend>Service details</legend>
                 <div class="field">
                   <label for="service">Service Needed *</label>
                   <select id="service" name="service" required>
@@ -356,44 +390,13 @@
                     <option value="Other">Other</option>
                   </select>
                 </div>
-              </div>
-
-              <div class="field">
-                <label for="address">Service Address</label>
-                <input type="text" id="address" name="address" autocomplete="section-service address-line1" maxlength="200" />
-              </div>
-
-              <div class="field">
-                <label for="address2">Apartment, Suite or Unit (optional)</label>
-                <input type="text" id="address2" name="address2" autocomplete="section-service address-line2" maxlength="100" />
-              </div>
-
-              <div class="address-grid">
-                <div class="field address-city">
-                  <label for="city">City</label>
-                  <input type="text" id="city" name="city" autocomplete="section-service address-level2" maxlength="100" />
-                </div>
                 <div class="field">
-                  <label for="state">State</label>
-                  <input type="text" id="state" name="state" autocomplete="section-service address-level1" maxlength="50" placeholder="IL" />
+                  <label for="description">Description *</label>
+                  <textarea id="description" name="description" rows="6" maxlength="2000" required></textarea>
                 </div>
-                <div class="field">
-                  <label for="postal-code">ZIP Code</label>
-                  <input type="text" id="postal-code" name="postalCode" autocomplete="section-service postal-code" inputmode="numeric" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter a 5-digit ZIP Code or ZIP+4" />
-                </div>
-              </div>
+              </fieldset>
 
-              <div class="field field-hidden" aria-hidden="true">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
-              </div>
-
-              <div class="field">
-                <label for="description">Description *</label>
-                <textarea id="description" name="description" rows="6" maxlength="2000" required></textarea>
-              </div>
-
-              <p class="service-privacy-note">We use the information you provide to respond to your request. Approved, non-personal campaign labels may be included with your request. See our <a href="./privacy.html">Privacy Policy</a>.</p>
+              <p class="service-privacy-note">We use the information you provide to respond to your request. Non-personal campaign information may be included. See our <a href="./privacy.html">Privacy Policy</a>.</p>
               <button type="submit" class="btn primary request-submit">Submit Request</button>
               <p id="formStatus" class="form-status" aria-live="polite"></p>
             </form>
@@ -410,8 +413,8 @@
 
             <div class="request-contact-meta small">
               <div><strong>Email:</strong> <a href="mailto:EppsHeating@gmail.com">EppsHeating@gmail.com</a></div>
-              <div><strong>Location:</strong> Fox River Grove, IL</div>
-              <div><strong>Coverage:</strong> Surrounding communities and the Chicago area</div>
+              <div><strong>Based in:</strong> Fox River Grove, IL</div>
+              <div><strong>Coverage:</strong> Surrounding communities and the Chicago area. <a href="./service-areas.html">View service areas</a>.</div>
             </div>
           </section>
         </div>
