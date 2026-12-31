@@ -251,7 +251,7 @@
 
   <div class="mobile-logo-bar">
     <a href="/" aria-label="Epp's Custom Heating & Air Home">
-      <img src="assets/logo.jpg" alt="Epp's Custom Heating & Air" />
+      <img src="assets/logo.webp" alt="Epp's Custom Heating & Air" width="900" height="397" decoding="async" />
     </a>
   </div>
 
@@ -259,7 +259,7 @@
     <div class="container">
       <div class="header-inner">
         <a class="brandmark" href="/" aria-label="Epp’s Custom Heating & Air Home">
-          <img src="assets/logo.jpg" alt="Epp’s Custom Heating & Air" />
+          <img src="assets/logo.webp" alt="Epp’s Custom Heating & Air" width="900" height="397" decoding="async" />
         </a>
 
         <button class="menu-btn" data-menu-btn type="button">Menu</button>
@@ -318,23 +318,23 @@
       <div class="container">
         <div class="request-layout">
           <section class="panel">
-            <p class="small request-form-copy">Fill this out and we’ll get back to you as soon as possible to schedule service.</p>
+            <p class="small request-form-copy">Fill this out and we’ll get back to you as soon as possible to schedule service. Please provide at least one contact method.</p>
 
             <form id="serviceForm" class="request-form" method="POST" action="/api/service-request" novalidate>
               <div class="form-grid">
                 <div class="field">
                   <label for="name">Name *</label>
-                  <input type="text" id="name" name="name" autocomplete="name" required />
+                  <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required />
                 </div>
 
                 <div class="field">
-                  <label for="phone">Phone Number *</label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" />
                 </div>
 
                 <div class="field">
-                  <label for="email">Email *</label>
-                  <input type="email" id="email" name="email" autocomplete="email" required />
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email" maxlength="254" />
                 </div>
 
                 <div class="field">
@@ -352,6 +352,7 @@
                     <option value="Plumbing & Gas Piping">Plumbing & Gas Piping</option>
                     <option value="Electrical">Electrical</option>
                     <option value="Mini-Splits / Ductless">Mini-Splits / Ductless</option>
+                    <option value="Ducts &amp; Ventilation">Ducts &amp; Ventilation</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -359,7 +360,12 @@
 
               <div class="field">
                 <label for="address">Service Address</label>
-                <input type="text" id="address" name="address" autocomplete="street-address" />
+                <input type="text" id="address" name="address" autocomplete="street-address" maxlength="200" />
+              </div>
+
+              <div class="field">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100" />
               </div>
 
               <div class="field field-hidden" aria-hidden="true">
@@ -369,10 +375,10 @@
 
               <div class="field">
                 <label for="description">Description *</label>
-                <textarea id="description" name="description" rows="6" required></textarea>
+                <textarea id="description" name="description" rows="6" maxlength="2000" required></textarea>
               </div>
 
-              <p class="service-privacy-note">We use the information you provide to respond to your request. See our <a href="./privacy.html">Privacy Policy</a>.</p>
+              <p class="service-privacy-note">We use the information you provide to respond to your request. Approved, non-personal campaign labels may be included with your request. See our <a href="./privacy.html">Privacy Policy</a>.</p>
               <button type="submit" class="btn primary request-submit">Submit Request</button>
               <p id="formStatus" class="form-status" aria-live="polite"></p>
             </form>
@@ -461,6 +467,6 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8679;</button>
 
-  <script src="assets/site.js"></script>
+  <script type="module" src="assets/site.js"></script>
 </body>
 </html>

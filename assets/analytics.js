@@ -13,19 +13,15 @@
   const pageNames = new Set(["home","services","furnace-repair","boiler-repair","emergency-hvac","ac-repair","service-request","areas","about","faq","tips","privacy"]);
   const serviceNames = new Set(["Heating","Air Conditioning","Boiler","Emergency HVAC","Water Heater","Tune-Up","Estimate","Indoor Air Quality","Plumbing & Gas Piping","Electrical","Mini-Splits / Ductless","Ducts & Ventilation","Other"]);
   const placements = new Set(["quick_actions","phone_banner","header","footer","main"]);
-  const campaignSources = new Set(["google","chatgpt","bing","facebook","instagram","newsletter"]);
-  const campaignMediums = new Set(["cpc","paid_search","paid_social","referral","email","organic","display"]);
-  const campaignNames = new Set(["heating-repair","ac-repair","emergency-hvac","brand","winter-heating"]);
+  const campaignSources = new Set(["google","google_business_profile","chatgpt","bing","facebook","instagram","newsletter"]);
+  const campaignMediums = new Set(["cpc","paid_search","paid_social","referral","email","organic","display","search_unclassified"]);
+  const campaignNames = new Set(["heating-repair","ac-repair","emergency-hvac","brand","winter-heating","business-profile"]);
   const rawPage = document.body.dataset.page;
   const page = pageNames.has(rawPage) ? rawPage : "other";
   const params = new URLSearchParams(location.search);
   const source = params.get("utm_source");
   const medium = params.get("utm_medium");
   const campaign = params.get("utm_campaign");
-  const campaignParams = new URLSearchParams();
-  if (campaignSources.has(source)) campaignParams.set("utm_source",source);
-  if (campaignMediums.has(medium)) campaignParams.set("utm_medium",medium);
-  if (campaignNames.has(campaign)) campaignParams.set("utm_campaign",campaign);
   const measurementEnabled = production && !optedOut();
   window.eppsAnalytics = Object.freeze({ track(name,details) {
     if (!measurementEnabled || optedOut() || !eventNames.has(name)) return;
@@ -67,22 +63,6 @@
   script.src = "/_vercel/insights/script.js";
   document.head.appendChild(script);
   const track = window.eppsAnalytics.track;
-  // Keep only approved campaign labels across ordinary internal navigation.
-  // No cookie, storage, unique ID, click ID or arbitrary query value is added.
-  if (campaignParams.size) {
-    document.querySelectorAll("a[href]").forEach(link => {
-      const raw = link.getAttribute("href") || "";
-      if (!raw || raw.startsWith("#")) return;
-      try {
-        const url = new URL(raw,location.href);
-        if (url.origin !== location.origin || !/^\/(?:index\.html|services\.html|furnace-repair\.html|boiler-repair\.html|emergency-hvac\.html|ac-repair\.html|service-request\.html|service-areas\.html|about\.html|faq\.html|tips\.html|privacy\.html)?$/.test(url.pathname)) return;
-        for (const [key,value] of campaignParams) {
-          if (!url.searchParams.has(key)) url.searchParams.set(key,value);
-        }
-        link.setAttribute("href",url.pathname+url.search+url.hash);
-      } catch (_) {}
-    });
-  }
   if (page === "services" || serviceNames.has(document.body.dataset.service)) track("service_view",{service:document.body.dataset.service});
   function placement(link) {
     if (link.closest(".sticky-actions")) return "quick_actions";

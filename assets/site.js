@@ -1,4 +1,19 @@
+import {getAttribution, attributedLink} from "./lead-attribution.js";
+
 (function () {
+  function optedOut() {
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" ||
+        navigator.doNotTrack === "yes" || window.doNotTrack === "1") return true;
+    try { return localStorage.getItem("epps_analytics_consent_v1") === "decline"; }
+    catch (_) { return false; }
+  }
+  const attribution = getAttribution(location.href, document.referrer, optedOut());
+  if (attribution.source) {
+    document.querySelectorAll("a[href]").forEach(link => {
+      const href = attributedLink(link.getAttribute("href"), location.href, attribution);
+      if (href) link.setAttribute("href", href);
+    });
+  }
   function setFormStatus(statusElement, message, type) {
     if (!statusElement) return;
     statusElement.textContent = message;
@@ -105,8 +120,23 @@
     const statusElement = document.querySelector("#formStatus");
     const params = new URLSearchParams(window.location.search);
     const requestedService = params.get("service");
+    const cityField = serviceForm.querySelector("#city");
+    const requestedCity = params.get("city");
+    const phoneField = serviceForm.querySelector("#phone");
+    const emailField = serviceForm.querySelector("#email");
+    // Prefill only values represented in the service dropdown or the bounded city field.
+    if (requestedCity && requestedCity.length <= 100 && /^[\p{L}\p{N} .'-]+$/u.test(requestedCity)) {
+      cityField.value = requestedCity;
+    }
+    const initialCity = cityField.value;
+    function syncContactValidity() {
+      const missing = !phoneField.value.trim() && !emailField.value.trim();
+      phoneField.setCustomValidity(missing ? "Please provide a phone number or email address." : "");
+    }
+    phoneField.addEventListener("input",syncContactValidity);
+    emailField.addEventListener("input",syncContactValidity);
 
-    if (requestedService && serviceField) {
+    if (requestedService && serviceField && Array.from(serviceField.options).some(option => option.value === requestedService)) {
       serviceField.value = requestedService;
     }
 
@@ -115,6 +145,7 @@
       event.preventDefault();
       if (submitting) return;
 
+      syncContactValidity();
       if (!serviceForm.reportValidity()) {
         setFormStatus(statusElement, "Please complete the required fields.", "error");
         return;
@@ -123,6 +154,7 @@
       submitting = true;
       const formData = new FormData(serviceForm);
       const payload = Object.fromEntries(formData.entries());
+      payload.attribution = optedOut() ? {} : attribution;
 
       if (submitButton) {
         submitButton.disabled = true;
@@ -148,12 +180,14 @@
         }
 
         serviceForm.reset();
-        if (requestedService && serviceField) {
+        cityField.value = initialCity;
+        phoneField.setCustomValidity("");
+        if (requestedService && serviceField && Array.from(serviceField.options).some(option => option.value === requestedService)) {
           serviceField.value = requestedService;
         }
         setFormStatus(statusElement, result.message || "Your request has been submitted. We’ll contact you soon.", "success");
-        if (typeof result.message === "string" && result.message.length > 0) {
-          window.eppsAnalytics?.track("generate_lead");
+        if (!result.preview && typeof result.message === "string" && result.message.length > 0) {
+          window.eppsAnalytics?.track("generate_lead",{service:payload.service});
         }
       } catch (error) {
         setFormStatus(statusElement, error.message || "Unable to submit your request right now.", "error");
